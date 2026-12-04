@@ -60,7 +60,7 @@ def render_text(t):
 
 vids=[]
 for k,(es,ss,d,sc) in enumerate(SEGS):
-    vids.append(f'      <video id="v{k}" class="clip seg" src="footage_copy.mp4" playsinline data-start="{es:.2f}" data-duration="{d:.2f}" data-media-start="{ss:.2f}" data-track-index="0" data-has-audio="true" data-layout-allow-overflow style="transform: scale({sc}); transform-origin: 50% 32%;"></video>')
+    vids.append(f'      <video id="v{k}" class="clip seg" src="footage_voiceboost.mp4" playsinline data-start="{es:.2f}" data-duration="{d:.2f}" data-media-start="{ss:.2f}" data-track-index="0" data-has-audio="true" data-layout-allow-overflow style="transform: scale({sc}); transform-origin: 50% 32%;"></video>')
 caps=[]; anim=[]
 for k,(s,lines) in enumerate(CAPS):
     e = CAPS[k+1][0] if k+1 < len(CAPS) else TOTAL
@@ -104,6 +104,7 @@ page = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.2f}" data-width="1080" data-height="1920">
 {chr(10).join(vids)}
 {chr(10).join(caps)}
+      <audio id="music" src="assets/music_calm.wav" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="3" data-volume="1"></audio>
       <div id="tag" class="clip" data-start="{TAG[0]:.2f}" data-duration="{TAG[1]-TAG[0]:.2f}" data-track-index="2">
         <div class="pill"><svg viewBox="0 0 24 24"><path fill="#FFD21F" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Di hadapan Kaabah</div>
       </div>
