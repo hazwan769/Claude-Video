@@ -3,3 +3,5 @@
 *.wav
 .hyperframes/
 node_modules/
+preview/work-*/
+preview/.*.hf-transaction-*/
