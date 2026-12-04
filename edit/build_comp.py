@@ -60,7 +60,7 @@ def render_text(t):
 
 vids=[]
 for k,(es,ss,d,sc) in enumerate(SEGS):
-    vids.append(f'      <video id="v{k}" class="clip seg" src="footage_voiceboost.mp4" playsinline data-start="{es:.2f}" data-duration="{d:.2f}" data-media-start="{ss:.2f}" data-track-index="0" data-has-audio="true" data-layout-allow-overflow style="transform: scale({sc}); transform-origin: 50% 32%;"></video>')
+    vids.append(f'      <video id="v{k}" class="clip seg" src="footage_voiceclean.mp4" playsinline data-start="{es:.2f}" data-duration="{d:.2f}" data-media-start="{ss:.2f}" data-track-index="0" data-has-audio="true" data-layout-allow-overflow style="transform: scale({sc}); transform-origin: 50% 32%;"></video>')
 caps=[]; anim=[]
 for k,(s,lines) in enumerate(CAPS):
     e = CAPS[k+1][0] if k+1 < len(CAPS) else TOTAL
