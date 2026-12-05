@@ -33,7 +33,7 @@ B7 fraying line → PUTUS HARAP (muted), B8 TAUBAT SEORANG PENDOSA → LEBIH NIK
   Noise floor (p5): −29.5 dB → −51.7 dB.
 - Voice chain: highpass 90 Hz, compressor (−16 dB, 2:1), limiter, two-pass loudnorm −14 LUFS, then cut with 15 ms fades.
 - Music: `music_muhasabah.py out.wav 119.25`: original slow pad (A minor, Am9–Fmaj7–Cadd9–Gsus2, one chord
-  per ~7.4 s), sparse soft piano notes, long reverb; highpass 70 Hz, −3 dB at 250 Hz, −28 LUFS.
+  per ~7.4 s), sparse soft piano notes, long reverb; highpass 70 Hz, −3 dB at 250 Hz, −24 LUFS (v2: +4 dB on request; v1 was −28).
 - Mix: voice (mono → stereo, −3 dB) + music, two-pass loudnorm to −14 LUFS / −1.5 dBTP → −13.9 LUFS, peak −2.3 dBFS.
 
 ## Preview
