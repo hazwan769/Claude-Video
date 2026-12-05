@@ -39,3 +39,7 @@ B7 fraying line → PUTUS HARAP (muted), B8 TAUBAT SEORANG PENDOSA → LEBIH NIK
 ## Preview
 - `python3 sheet.py FRAMES_DIR ../preview/contact_sheet_taubat_v1.jpg` after
   `npx hyperframes@0.10.15 snapshot . --no-end --at 0.5,3.9,15.9,...` (21 frames: every beat, both cut seams, start, end).
+
+## Final
+- `npx hyperframes@0.10.15 render . -o ../preview/Taubat_Seorang_Pendosa_FINAL.mp4 --crf 18`: 1080×1920, 30 fps, 119.27 s, H.264 + AAC 48 kHz, −14.0 LUFS, peak −1.8 dBFS.
+  Not committed (*.mp4 ignored). A lighter CRF 23 copy: `Taubat_Seorang_Pendosa_FINAL_ringan.mp4`.
