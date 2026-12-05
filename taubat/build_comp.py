@@ -20,7 +20,7 @@ TOTAL = e(121.30)
 CLIPS = [(0.55, 22.25, 1.00), (23.30, 27.32, 1.10), (27.32, 103.25, 1.00), (103.70, 111.18, 1.10), (111.18, 121.30, 1.00)]
 
 # --- full subtitles (corrected spelling) ---------------------------------------------------------
-# (source start, text). * = wording to confirm (unclear in the take).
+# (source start, text). 89.12 "Bila" and 93.42 "sebak" confirmed in review.
 SUBS = [
  (0.74, "Assalamualaikum sahabat semua."),
  (1.88, "Sekarang saya berada di Jabal Rahmah."),
@@ -62,9 +62,9 @@ SUBS = [
  (82.84, "Alhamdulillah, dah dapat hidayah."),
  (84.62, "Tetapi Iblis, dia dah berjaya"),
  (87.96, "menyesatkan kita dah lama."),
- (89.12, "*Bila Allah bagi hidayah, kita rasa rindu"),
+ (89.12, "Bila Allah bagi hidayah, kita rasa rindu"),
  (91.50, "nak ke Tanah Suci, kita rasa sedih,"),
- (93.42, "*kita rasa sebak ke Tanah Suci."),
+ (93.42, "kita rasa sebak ke Tanah Suci."),
  (95.44, "Alhamdulillah, itu namanya hidayah dah sampai."),
  (97.38, "Tetapi, satu lagi Iblis datang"),
  (100.84, "untuk menguji manusia, iaitu"),

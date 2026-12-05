@@ -17,8 +17,8 @@ Punch-in 1.10x after each cut, back to 1.00x at 27.32 ("Jadi tuan-tuan") and 111
 - Full subtitles at the bottom (y 1470), keyword band at the top (sky), so neither covers the mouth.
 - Spelling fixes: "tuan-tuan, puan-puan", "Jabal Rahmah", "Labbaik Allahumma Labbaik". The duplicated
   "Tak pernah buat" (a Whisper repeat, confirmed by a second pass) is shown once.
-- Lines marked `*` in `SUBS` are best readings of unclear words, to confirm: 89.12 "Bila Allah bagi hidayah"
-  (heard "Nama"), 93.42 "kita rasa sebak" (heard "sebab"). 97.38 drops the false start "Allah, Iblis,".
+- Unclear words, confirmed in review: 89.12 "Bila Allah bagi hidayah"
+  (heard "Nama"), 93.42 "kita rasa sebak" (heard "sebab"; sebak = sayu, hampir menangis). 97.38 drops the false start "Allah, Iblis,".
 
 ## Keyword beats (approved B)
 B1 Jabal Rahmah tag + pointer, B2 arrow flips → LAGI LAYAK, B3 dot inside a growing ring → LEBIH LUAS,
