@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=block" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Montserrat", sans-serif; }
+      .seg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* full subtitles: bottom, over the shirt */
+      .sub { position: absolute; left: 70px; right: 70px; top: 1470px; height: 150px; display: flex; align-items: flex-start; justify-content: center; z-index: 5; }
+      .sub-in { max-width: 940px; text-align: center; font-weight: 700; font-size: 46px; line-height: 1.22; color: #fff;
+                 background: rgba(8,14,28,0.62); padding: 10px 26px 12px; border-radius: 18px; text-wrap: balance; }
+      .nw { white-space: nowrap; }
+      /* keyword band: top, over the sky */
+      .kw { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+      .kw-big { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-weight: 900; font-size: 118px; line-height: 1; color: #fff;
+                 letter-spacing: 1px; text-shadow: 6.0px 0.0px 0 #0b1830, 5.5px 2.3px 0 #0b1830, 4.2px 4.2px 0 #0b1830, 2.3px 5.5px 0 #0b1830, 0.0px 6.0px 0 #0b1830, -2.3px 5.5px 0 #0b1830, -4.2px 4.2px 0 #0b1830, -5.5px 2.3px 0 #0b1830, -6.0px 0.0px 0 #0b1830, -5.5px -2.3px 0 #0b1830, -4.2px -4.2px 0 #0b1830, -2.3px -5.5px 0 #0b1830, -0.0px -6.0px 0 #0b1830, 2.3px -5.5px 0 #0b1830, 4.2px -4.2px 0 #0b1830, 5.5px -2.3px 0 #0b1830, 0 10px 26px rgba(0,0,0,0.5); white-space: nowrap; }
+      .kw-big.muted { color: #c9cdd4; }
+      .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #loc .pill { position: absolute; top: 170px; left: 70px; display: flex; align-items: center; gap: 14px; padding: 16px 30px 16px 22px; border-radius: 999px;
+                    background: rgba(8,14,28,0.62); color: #fff; font-weight: 800; font-size: 46px; }
+      #loc .pill svg { width: 42px; height: 42px; }
+      #loc .pointer { position: absolute; top: 260px; left: 470px; width: 300px; height: 260px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+      #layak .reason { position: absolute; top: 150px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 16px;
+                        font-weight: 700; font-size: 54px; color: #fff; text-shadow: 4.0px 0.0px 0 #0b1830, 3.7px 1.5px 0 #0b1830, 2.8px 2.8px 0 #0b1830, 1.5px 3.7px 0 #0b1830, 0.0px 4.0px 0 #0b1830, -1.5px 3.7px 0 #0b1830, -2.8px 2.8px 0 #0b1830, -3.7px 1.5px 0 #0b1830, -4.0px 0.0px 0 #0b1830, -3.7px -1.5px 0 #0b1830, -2.8px -2.8px 0 #0b1830, -1.5px -3.7px 0 #0b1830, -0.0px -4.0px 0 #0b1830, 1.5px -3.7px 0 #0b1830, 2.8px -2.8px 0 #0b1830, 3.7px -1.5px 0 #0b1830; }
+      #layak .arw { display: inline-flex; width: 64px; height: 64px; border-radius: 50%; background: rgba(8,14,28,0.7); color: #ff8a7a; align-items: center; justify-content: center; }
+      #layak .arw svg { width: 40px; height: 40px; }
+      #layak .kw-big { top: 250px; }
+      #luas .kw-big { top: 272px; }
+      .badge { position: absolute; top: 190px; left: 470px; width: 140px; height: 140px; border-radius: 50%; background: rgba(8,14,28,0.72); border: 5px solid #F2C14E;
+                display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 84px; color: #F2C14E; }
+      .badge span { position: absolute; }
+      #iman .kw-big { top: 190px; font-size: 104px; }
+      #iman .ecg { position: absolute; top: 320px; left: 160px; width: 760px; height: 120px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+      #panggil .kw-big { top: 260px; }
+      #panggil .rip { filter: drop-shadow(0 2px 5px rgba(11,24,48,0.7)); }
+      #putus .kw-big { top: 200px; font-size: 108px; }
+      #putus .rope { position: absolute; top: 340px; left: 90px; width: 900px; height: 100px; filter: drop-shadow(0 0 3px rgba(11,24,48,0.9)) drop-shadow(0 3px 6px rgba(0,0,0,0.5)); }
+      #nikmat .title { position: absolute; top: 160px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 56px; color: #fff; letter-spacing: 2px;
+                        text-shadow: 4.0px 0.0px 0 #0b1830, 3.7px 1.5px 0 #0b1830, 2.8px 2.8px 0 #0b1830, 1.5px 3.7px 0 #0b1830, 0.0px 4.0px 0 #0b1830, -1.5px 3.7px 0 #0b1830, -2.8px 2.8px 0 #0b1830, -3.7px 1.5px 0 #0b1830, -4.0px 0.0px 0 #0b1830, -3.7px -1.5px 0 #0b1830, -2.8px -2.8px 0 #0b1830, -1.5px -3.7px 0 #0b1830, -0.0px -4.0px 0 #0b1830, 1.5px -3.7px 0 #0b1830, 2.8px -2.8px 0 #0b1830, 3.7px -1.5px 0 #0b1830; }
+      #nikmat .title span { display: inline-block; }
+      #nikmat .kw-big { top: 250px; color: #F2C14E; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="119.250" data-width="1080" data-height="1920">
+      <video id="v0" class="clip seg" src="footage_video.mp4" muted playsinline data-start="0.000" data-duration="21.700" data-media-start="0.55" data-track-index="0" data-has-audio="false" data-layout-allow-overflow style="transform: scale(1.0); transform-origin: 50% 32%;"></video>
+      <video id="v1" class="clip seg" src="footage_video.mp4" muted playsinline data-start="21.700" data-duration="4.020" data-media-start="23.30" data-track-index="0" data-has-audio="false" data-layout-allow-overflow style="transform: scale(1.1); transform-origin: 50% 32%;"></video>
+      <video id="v2" class="clip seg" src="footage_video.mp4" muted playsinline data-start="25.720" data-duration="75.930" data-media-start="27.32" data-track-index="0" data-has-audio="false" data-layout-allow-overflow style="transform: scale(1.0); transform-origin: 50% 32%;"></video>
+      <video id="v3" class="clip seg" src="footage_video.mp4" muted playsinline data-start="101.650" data-duration="7.480" data-media-start="103.70" data-track-index="0" data-has-audio="false" data-layout-allow-overflow style="transform: scale(1.1); transform-origin: 50% 32%;"></video>
+      <video id="v4" class="clip seg" src="footage_video.mp4" muted playsinline data-start="109.130" data-duration="10.120" data-media-start="111.18" data-track-index="0" data-has-audio="false" data-layout-allow-overflow style="transform: scale(1.0); transform-origin: 50% 32%;"></video>
+      <div id="s0" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="0.190" data-duration="1.140" data-track-index="1"><div class="sub-in">Assalamualaikum sahabat semua.</div></div>
+      <div id="s1" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="1.330" data-duration="1.780" data-track-index="1"><div class="sub-in">Sekarang saya berada di Jabal Rahmah.</div></div>
+      <div id="s2" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="3.110" data-duration="1.680" data-track-index="1"><div class="sub-in">Di belakang saya Jabal Rahmah.</div></div>
+      <div id="s3" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="4.790" data-duration="2.040" data-track-index="1"><div class="sub-in">Okay. So ada orang tanya,</div></div>
+      <div id="s4" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="6.830" data-duration="2.660" data-track-index="1"><div class="sub-in">“Ustaz, saya takut nak pergi Tanah Suci.</div></div>
+      <div id="s5" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="9.490" data-duration="2.760" data-track-index="1"><div class="sub-in">Saya ni banyak dosa. Nanti saya kena azab.”</div></div>
+      <div id="s6" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="12.250" data-duration="2.240" data-track-index="1"><div class="sub-in"><span class="nw">Tuan-tuan,</span> <span class="nw">puan-puan,</span> sahabat semua.</div></div>
+      <div id="s7" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="14.490" data-duration="1.880" data-track-index="1"><div class="sub-in">Kalau kita rasa kita banyak dosa,</div></div>
+      <div id="s8" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="16.370" data-duration="2.100" data-track-index="1"><div class="sub-in">lagi layak untuk kita pergi Tanah Suci.</div></div>
+      <div id="s9" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="18.470" data-duration="1.380" data-track-index="1"><div class="sub-in">Sebab apa? Kita banyak dosa</div></div>
+      <div id="s10" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="19.850" data-duration="1.850" data-track-index="1"><div class="sub-in">untuk minta ampun, dan kita nak</div></div>
+      <div id="s11" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="21.700" data-duration="1.960" data-track-index="1"><div class="sub-in">minta ampun di tempat yang paling baik,</div></div>
+      <div id="s12" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="23.660" data-duration="2.060" data-track-index="1"><div class="sub-in">paling suci, iaitu di depan Kaabah.</div></div>
+      <div id="s13" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="25.720" data-duration="2.680" data-track-index="1"><div class="sub-in">Jadi <span class="nw">tuan-tuan,</span> <span class="nw">puan-puan,</span> jangan risau.</div></div>
+      <div id="s14" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="28.400" data-duration="2.700" data-track-index="1"><div class="sub-in">Ya, kalaulah kita ni rasa kita banyak dosa,</div></div>
+      <div id="s15" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="31.100" data-duration="2.340" data-track-index="1"><div class="sub-in">maka lebih layak untuk kita minta ampun.</div></div>
+      <div id="s16" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="33.440" data-duration="2.180" data-track-index="1"><div class="sub-in">Kerana apa? Kerana kasih sayang Allah itu</div></div>
+      <div id="s17" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="35.620" data-duration="3.660" data-track-index="1"><div class="sub-in">dan Maha Pengampun yang Allah itu lebih luas.</div></div>
+      <div id="s18" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="39.280" data-duration="3.880" data-track-index="1"><div class="sub-in">Bahkan kalau kita terlalu kononnya nak rendah diri,</div></div>
+      <div id="s19" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="43.160" data-duration="2.600" data-track-index="1"><div class="sub-in">akhirnya kita hanya sekadar</div></div>
+      <div id="s20" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="45.760" data-duration="1.760" data-track-index="1"><div class="sub-in">minta orang kata apa, rasa berdosa,</div></div>
+      <div id="s21" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="47.520" data-duration="1.700" data-track-index="1"><div class="sub-in">tapi kita pun tak datang ke sini.</div></div>
+      <div id="s22" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="49.220" data-duration="2.680" data-track-index="1"><div class="sub-in">Dan akhirnya sampai ke sudah tak datang ke Tanah Suci.</div></div>
+      <div id="s23" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="51.900" data-duration="0.780" data-track-index="1"><div class="sub-in">Itu yang pertama.</div></div>
+      <div id="s24" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="52.680" data-duration="3.120" data-track-index="1"><div class="sub-in">Yang kedua, “Ustaz, saya ni banyak dosa.</div></div>
+      <div id="s25" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="55.800" data-duration="2.900" data-track-index="1"><div class="sub-in">Takut nak minta <span class="nw">macam-macam</span> dengan Allah.”</div></div>
+      <div id="s26" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="58.700" data-duration="3.140" data-track-index="1"><div class="sub-in">Jadi <span class="nw">tuan-tuan,</span> <span class="nw">puan-puan,</span> kerana banyak dosa itu,</div></div>
+      <div id="s27" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="61.840" data-duration="1.860" data-track-index="1"><div class="sub-in">Alhamdulillah, kita rasa banyak dosa itu</div></div>
+      <div id="s28" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="63.700" data-duration="1.660" data-track-index="1"><div class="sub-in">tandanya kita masih ada iman.</div></div>
+      <div id="s29" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="65.360" data-duration="3.180" data-track-index="1"><div class="sub-in">Jadi, lebih layak untuk kita minta dengan Allah</div></div>
+      <div id="s30" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="68.540" data-duration="1.140" data-track-index="1"><div class="sub-in">kerana kita banyak dosa.</div></div>
+      <div id="s31" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="69.680" data-duration="3.180" data-track-index="1"><div class="sub-in">Jangan kerana kita rasa <span class="nw">konon-konon</span> nak rendah diri.</div></div>
+      <div id="s32" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="72.860" data-duration="1.560" data-track-index="1"><div class="sub-in">Allah dah bagi hidayah,</div></div>
+      <div id="s33" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="74.420" data-duration="1.960" data-track-index="1"><div class="sub-in">kita tengok Kaabah, kita rasa sedih,</div></div>
+      <div id="s34" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="76.380" data-duration="2.100" data-track-index="1"><div class="sub-in">kita dengar Labbaik Allahumma Labbaik,</div></div>
+      <div id="s35" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="78.480" data-duration="0.720" data-track-index="1"><div class="sub-in">kita rasa sedih.</div></div>
+      <div id="s36" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="79.200" data-duration="2.040" data-track-index="1"><div class="sub-in">Itu tandanya kita sudah dipanggil.</div></div>
+      <div id="s37" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="81.240" data-duration="1.780" data-track-index="1"><div class="sub-in">Alhamdulillah, dah dapat hidayah.</div></div>
+      <div id="s38" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="83.020" data-duration="3.340" data-track-index="1"><div class="sub-in">Tetapi Iblis, dia dah berjaya</div></div>
+      <div id="s39" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="86.360" data-duration="1.160" data-track-index="1"><div class="sub-in">menyesatkan kita dah lama.</div></div>
+      <div id="s40" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="87.520" data-duration="2.380" data-track-index="1"><div class="sub-in">Bila Allah bagi hidayah, kita rasa rindu</div></div>
+      <div id="s41" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="89.900" data-duration="1.920" data-track-index="1"><div class="sub-in">nak ke Tanah Suci, kita rasa sedih,</div></div>
+      <div id="s42" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="91.820" data-duration="2.020" data-track-index="1"><div class="sub-in">kita rasa sebak ke Tanah Suci.</div></div>
+      <div id="s43" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="93.840" data-duration="1.940" data-track-index="1"><div class="sub-in">Alhamdulillah, itu namanya hidayah dah sampai.</div></div>
+      <div id="s44" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="95.780" data-duration="3.460" data-track-index="1"><div class="sub-in">Tetapi, satu lagi Iblis datang</div></div>
+      <div id="s45" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="99.240" data-duration="2.560" data-track-index="1"><div class="sub-in">untuk menguji manusia, iaitu</div></div>
+      <div id="s46" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="101.800" data-duration="1.670" data-track-index="1"><div class="sub-in">berasa putus harap dengan Allah,</div></div>
+      <div id="s47" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="103.470" data-duration="2.060" data-track-index="1"><div class="sub-in"><span class="nw">konon-konon</span> buat ayat, apa dia?</div></div>
+      <div id="s48" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="105.530" data-duration="1.520" data-track-index="1"><div class="sub-in">“Saya ni banyak dosa,</div></div>
+      <div id="s49" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="107.050" data-duration="2.080" data-track-index="1"><div class="sub-in">malu nak minta <span class="nw">bukan-bukan</span> dengan Allah.”</div></div>
+      <div id="s50" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="109.130" data-duration="1.080" data-track-index="1"><div class="sub-in">Bahkan <span class="nw">tuan-tuan,</span> <span class="nw">puan-puan,</span></div></div>
+      <div id="s51" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="110.210" data-duration="3.900" data-track-index="1"><div class="sub-in">taubat seorang pendosa itu lebih nikmat</div></div>
+      <div id="s52" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="114.110" data-duration="2.200" data-track-index="1"><div class="sub-in">daripada orang yang rasa dia lebih baik,</div></div>
+      <div id="s53" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="116.310" data-duration="1.590" data-track-index="1"><div class="sub-in">tak pernah buat dosa apapun.</div></div>
+      <div id="s54" class="clip sub" data-layout-allow-safe-zone data-layout-allow-on-face data-start="118.000" data-duration="0.900" data-track-index="1"><div class="sub-in">Assalamualaikum.</div></div>
+      <div id="loc" class="clip kw" data-layout-allow-on-face data-start="3.110" data-duration="1.640" data-track-index="2"><div class="pill"><svg viewBox="0 0 24 24"><path fill="#F2C14E" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Jabal Rahmah</div>
+        <svg class="pointer" viewBox="0 0 300 260"><path d="M20 10 C 120 30, 220 90, 260 220" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M236 200 L262 228 L276 192" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div id="layak" class="clip kw" data-layout-allow-on-face data-start="15.650" data-duration="2.800" data-track-index="2"><div class="reason"><span class="arw"><svg viewBox="0 0 40 40"><path d="M20 6 V32 M9 22 L20 33 L31 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>banyak dosa</div>
+        <div class="kw-big">LAGI LAYAK</div></div>
+      <div id="luas" class="clip kw" data-layout-allow-on-face data-start="34.580" data-duration="4.520" data-track-index="2"><svg class="full" viewBox="0 0 1080 1920"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1830" flood-opacity="0.6"/></filter><radialGradient id="glow"><stop offset="0" stop-color="#FFE7A8" stop-opacity="0.32"/><stop offset="0.7" stop-color="#FFE7A8" stop-opacity="0.10"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs>
+          <circle class="halo" cx="540" cy="330" r="60" fill="url(#glow)"/>
+          <circle class="ring" cx="540" cy="330" r="60" fill="none" stroke="#F2C14E" stroke-width="7" filter="url(#sh)"/>
+          <circle class="dot" cx="540" cy="330" r="15" fill="#2a2a2a" stroke="#fff" stroke-width="3"/></svg>
+        <div class="kw-big">LEBIH LUAS</div></div>
+      <div id="num" class="clip kw" data-layout-allow-on-face data-start="51.900" data-duration="6.400" data-track-index="2"><div class="badge"><span class="n1">1</span><span class="n2">2</span></div></div>
+      <div id="iman" class="clip kw" data-layout-allow-on-face data-start="63.100" data-duration="2.500" data-track-index="2"><div class="kw-big">MASIH ADA IMAN</div>
+        <svg class="ecg" viewBox="0 0 760 120"><path d="M0 60 L300 60 L330 60 L350 20 L372 110 L392 0 L412 84 L430 60 L460 60 L760 60" fill="none" stroke="#F2C14E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg></div>
+      <div id="panggil" class="clip kw" data-layout-allow-on-face data-start="76.540" data-duration="4.860" data-track-index="2"><svg class="full rip" viewBox="0 0 1080 1920"><circle class="r0" cx="540" cy="-60" r="40" fill="none" stroke="#F2C14E" stroke-width="7"/><circle class="r1" cx="540" cy="-60" r="40" fill="none" stroke="#F2C14E" stroke-width="7"/><circle class="r2" cx="540" cy="-60" r="40" fill="none" stroke="#F2C14E" stroke-width="7"/><circle class="r3" cx="540" cy="-60" r="40" fill="none" stroke="#F2C14E" stroke-width="7"/></svg>
+        <div class="kw-big">DIPANGGIL</div></div>
+      <div id="putus" class="clip kw" data-layout-allow-on-face data-start="101.800" data-duration="3.450" data-track-index="2"><div class="kw-big muted">PUTUS HARAP</div>
+        <svg class="rope" viewBox="0 0 900 100"><g class="lh"><line x1="0" y1="50" x2="450" y2="50" stroke="#0b1830" stroke-width="15" stroke-linecap="round" stroke-opacity="0.75"/><line x1="0" y1="50" x2="450" y2="50" stroke="#c9cdd4" stroke-width="8" stroke-linecap="round"/><g transform="translate(450 0)"><path class="fr" d="M0 38 q 26 -7.2 40.4 -19.2" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 44 q 20 -3.6 33.2 -9.6" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 50 q 14 0.0 26.0 0.0" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 56 q 20 3.6 33.2 9.6" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 62 q 26 7.2 40.4 19.2" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/></g></g>
+          <g class="rh"><line x1="450" y1="50" x2="900" y2="50" stroke="#0b1830" stroke-width="15" stroke-linecap="round" stroke-opacity="0.75"/><line x1="450" y1="50" x2="900" y2="50" stroke="#c9cdd4" stroke-width="8" stroke-linecap="round"/><g transform="translate(450 0) scale(-1 1)"><path class="fr" d="M0 38 q 26 -7.2 40.4 -19.2" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 44 q 20 -3.6 33.2 -9.6" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 50 q 14 0.0 26.0 0.0" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 56 q 20 3.6 33.2 9.6" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/><path class="fr" d="M0 62 q 26 7.2 40.4 19.2" fill="none" stroke="#c9cdd4" stroke-width="4" stroke-linecap="round"/></g></g></svg></div>
+      <div id="nikmat" class="clip kw" data-layout-allow-on-face data-start="110.210" data-duration="6.640" data-track-index="2"><div class="title"><span class="w0">TAUBAT</span> <span class="w1">SEORANG</span> <span class="w2">PENDOSA</span></div>
+        <div class="kw-big">LEBIH NIKMAT</div></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="119.250" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s0 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 0.190);
+      tl.fromTo("#s1 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 1.330);
+      tl.fromTo("#s2 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 3.110);
+      tl.fromTo("#s3 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 4.790);
+      tl.fromTo("#s4 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 6.830);
+      tl.fromTo("#s5 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 9.490);
+      tl.fromTo("#s6 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 12.250);
+      tl.fromTo("#s7 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 14.490);
+      tl.fromTo("#s8 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 16.370);
+      tl.fromTo("#s9 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 18.470);
+      tl.fromTo("#s10 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 19.850);
+      tl.fromTo("#s11 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 21.700);
+      tl.fromTo("#s12 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 23.660);
+      tl.fromTo("#s13 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 25.720);
+      tl.fromTo("#s14 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 28.400);
+      tl.fromTo("#s15 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 31.100);
+      tl.fromTo("#s16 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 33.440);
+      tl.fromTo("#s17 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 35.620);
+      tl.fromTo("#s18 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 39.280);
+      tl.fromTo("#s19 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 43.160);
+      tl.fromTo("#s20 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 45.760);
+      tl.fromTo("#s21 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 47.520);
+      tl.fromTo("#s22 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 49.220);
+      tl.fromTo("#s23 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 51.900);
+      tl.fromTo("#s24 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 52.680);
+      tl.fromTo("#s25 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 55.800);
+      tl.fromTo("#s26 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 58.700);
+      tl.fromTo("#s27 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 61.840);
+      tl.fromTo("#s28 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 63.700);
+      tl.fromTo("#s29 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 65.360);
+      tl.fromTo("#s30 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 68.540);
+      tl.fromTo("#s31 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 69.680);
+      tl.fromTo("#s32 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 72.860);
+      tl.fromTo("#s33 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 74.420);
+      tl.fromTo("#s34 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 76.380);
+      tl.fromTo("#s35 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 78.480);
+      tl.fromTo("#s36 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 79.200);
+      tl.fromTo("#s37 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 81.240);
+      tl.fromTo("#s38 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 83.020);
+      tl.fromTo("#s39 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 86.360);
+      tl.fromTo("#s40 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 87.520);
+      tl.fromTo("#s41 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 89.900);
+      tl.fromTo("#s42 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 91.820);
+      tl.fromTo("#s43 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 93.840);
+      tl.fromTo("#s44 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 95.780);
+      tl.fromTo("#s45 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 99.240);
+      tl.fromTo("#s46 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 101.800);
+      tl.fromTo("#s47 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 103.470);
+      tl.fromTo("#s48 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 105.530);
+      tl.fromTo("#s49 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 107.050);
+      tl.fromTo("#s50 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 109.130);
+      tl.fromTo("#s51 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 110.210);
+      tl.fromTo("#s52 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 114.110);
+      tl.fromTo("#s53 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 116.310);
+      tl.fromTo("#s54 .sub-in", {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.12, ease: "power1.out"}, 118.000);
+      tl.fromTo("#loc .pill", {y: -20, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "power2.out"}, 3.110);
+      tl.fromTo("#loc .pointer", {opacity: 0, clipPath: "inset(0 100% 0 0)"}, {opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power1.out"}, 3.550);
+      tl.to("#loc", {opacity: 0, duration: 0.25}, 4.500);
+      tl.fromTo("#layak .reason", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25}, 15.650);
+      tl.to("#layak .arw", {rotation: 180, color: "#F2C14E", duration: 0.45, ease: "back.out(2)"}, 16.560);
+      tl.fromTo("#layak .kw-big", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)"}, 16.710);
+      tl.to("#layak", {opacity: 0, duration: 0.3}, 18.150);
+      tl.fromTo("#luas .dot", {opacity: 0, scale: 0, transformOrigin: "50% 50%"}, {opacity: 1, scale: 1, duration: 0.3}, 34.580);
+      tl.fromTo("#luas .ring", {attr: {r: 22}}, {attr: {r: 1500}, duration: 2.640, ease: "sine.in"}, 35.960);
+      tl.fromTo("#luas .ring", {opacity: 0}, {opacity: 1, duration: 0.35}, 35.960);
+      tl.fromTo("#luas .halo", {attr: {r: 22}}, {attr: {r: 1500}, duration: 2.640, ease: "sine.in"}, 35.960);
+      tl.to("#luas .dot", {opacity: 0.35, duration: 1.0}, 37.340);
+      tl.fromTo("#luas .kw-big", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)"}, 38.200);
+      tl.to("#luas", {opacity: 0, duration: 0.3}, 38.800);
+      tl.fromTo("#num .badge", {scale: 0.5, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)"}, 51.900);
+      tl.set("#num .n2", {opacity: 0}, 51.900);
+      tl.to("#num .badge", {rotationY: 90, duration: 0.15, ease: "power1.in"}, 52.530);
+      tl.set("#num .n1", {opacity: 0}, 52.680);
+      tl.set("#num .n2", {opacity: 1}, 52.680);
+      tl.to("#num .badge", {rotationY: 0, duration: 0.15, ease: "power1.out"}, 52.680);
+      tl.to("#num", {opacity: 0, duration: 0.3}, 58.000);
+      tl.to("#iman .ecg path", {attr: {"stroke-dashoffset": 0.56}, duration: 0.600, ease: "none"}, 63.100);
+      tl.to("#iman .ecg path", {attr: {"stroke-dashoffset": 0}, duration: 0.5, ease: "none"}, 63.700);
+      tl.fromTo("#iman .ecg", {scale: 1}, {scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.out"}, 63.820);
+      tl.fromTo("#iman .kw-big", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)"}, 64.200);
+      tl.to("#iman", {opacity: 0, duration: 0.3}, 65.300);
+      tl.fromTo("#panggil .r0", {attr: {r: 40}, opacity: 0.85}, {attr: {r: 760}, opacity: 0, duration: 1.8, ease: "power1.out"}, 76.540);
+      tl.fromTo("#panggil .r1", {attr: {r: 40}, opacity: 0.85}, {attr: {r: 760}, opacity: 0, duration: 1.8, ease: "power1.out"}, 77.290);
+      tl.fromTo("#panggil .r2", {attr: {r: 40}, opacity: 0.85}, {attr: {r: 760}, opacity: 0, duration: 1.8, ease: "power1.out"}, 78.040);
+      tl.fromTo("#panggil .r3", {attr: {r: 40}, opacity: 0.85}, {attr: {r: 760}, opacity: 0, duration: 1.8, ease: "power1.out"}, 78.790);
+      tl.fromTo("#panggil .kw-big", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)"}, 80.260);
+      tl.to("#panggil", {opacity: 0, duration: 0.3}, 81.100);
+      tl.fromTo("#putus .rope", {opacity: 0}, {opacity: 1, duration: 0.25}, 101.800);
+      tl.set("#putus .fr", {opacity: 0}, 101.800);
+      tl.to("#putus .fr", {opacity: 1, duration: 0.1}, 102.150);
+      tl.to("#putus .lh", {x: -46, duration: 0.6, ease: "power2.out"}, 102.150);
+      tl.to("#putus .rh", {x: 46, duration: 0.6, ease: "power2.out"}, 102.150);
+      tl.to("#putus .rope", {opacity: 0.55, duration: 0.6}, 102.450);
+      tl.fromTo("#putus .kw-big", {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: 0.35, ease: "power1.out"}, 102.150);
+      tl.to("#putus", {opacity: 0, duration: 0.3}, 104.950);
+      tl.fromTo("#nikmat .w0", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.25}, 110.210);
+      tl.fromTo("#nikmat .w1", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.25}, 112.050);
+      tl.fromTo("#nikmat .w2", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.25}, 112.490);
+      tl.fromTo("#nikmat .kw-big", {scale: 0.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)"}, 113.470);
+      tl.to("#nikmat", {opacity: 0, duration: 0.4}, 116.450);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
