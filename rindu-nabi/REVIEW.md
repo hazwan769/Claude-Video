@@ -98,3 +98,14 @@ renders/rindu-nabi_preview_v3.mp4. Quality "looks", rendered locally in 1 min 56
 - **Audio vs simulated v3b mix:** offset 0 ms, correlation 0.999 at 2 s, 12 s and 24 s.
 - **Frames vs approved v3 snapshots:** PSNR 40.8–44.1 dB at 0, 9, 14.4, 23.7, 28.3 and 29.6 s.
 - **Not done:** audio measured, not listened to. Not watched in a phone player. The final "delivery"-quality export waits for separate approval.
+
+## FINAL export (approved by the owner)
+renders/rindu-nabi_FINAL_v3.mp4. Quality "delivery", rendered locally in 1 min 54 s.
+- **Format:** H.264 High, yuv420p, 1080×1920, 30 fps, 900 frames, 30.000 s; AAC-LC 48 kHz stereo; 11.6 MB.
+- **Checks:** 0 decode errors. −17.1 LUFS, peak −1.9 dBFS.
+- **Audio:** bit-identical to the approved MP4 v3 preview.
+- **Picture vs the preview:** PSNR 53.4 dB average, 50.8 dB minimum.
+- **Picture vs the approved v3 snapshots:** PSNR 40.8–44.1 dB.
+- **sha256 prefix:** a5f01617a7765a3d.
+- **Not done:** audio measured, not listened to. Not watched in a phone player.
+- **Licence:** the images still have no licence (the owner chose to keep them). See the licence note above before publishing.
