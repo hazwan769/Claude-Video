@@ -90,3 +90,11 @@ The owner's v3 feedback was "tak suka muzik ni bunyi macam ganggu voice" (doesn'
 - The music ducks to 0.28 under the voice (was 0.38).
 - Simulated mix: −17.3 LUFS, peak −2.1 dBFS, 0 clipped samples. Voice is 18.6–22.9 dB above the music in each phrase (v3: 14–20 dB).
 - The v3 music file is kept. Measured only; not listened to.
+
+### MP4 v3 (frames v3 approved, music v3b)
+renders/rindu-nabi_preview_v3.mp4. Quality "looks", rendered locally in 1 min 56 s.
+- **Format:** H.264 1080×1920, 30 fps, 900 frames, 30.000 s; AAC 48 kHz stereo; 9.4 MB. 0 decode errors.
+- **Loudness:** −17.1 LUFS, peak −1.9 dBFS.
+- **Audio vs simulated v3b mix:** offset 0 ms, correlation 0.999 at 2 s, 12 s and 24 s.
+- **Frames vs approved v3 snapshots:** PSNR 40.8–44.1 dB at 0, 9, 14.4, 23.7, 28.3 and 29.6 s.
+- **Not done:** audio measured, not listened to. Not watched in a phone player. The final "delivery"-quality export waits for separate approval.
