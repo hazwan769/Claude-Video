@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "RN Serif"; src: url("assets/fonts/playfair-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+    @font-face { font-family: "RN Serif"; src: url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+    @font-face { font-family: "RN Serif"; src: url("assets/fonts/playfair-display-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+    @font-face { font-family: "RN Sans"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+    #root { position: absolute; inset: 0; --ink: #f6eedb; --gold: #e2bf74; font-family: "RN Serif", serif; color: var(--ink); }
+    .s5-line { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.1; }
+    .s5-line .w, .s5-line .ch { display: inline-block; }
+    #s5-word { top: 640px; font-size: 170px; font-style: italic; transform-origin: 50% 0%; }
+    #s5-comma { opacity: 0; }
+    #s5-line { position: absolute; left: 360px; top: 868px; width: 360px; height: 2px; transform-origin: 50% 50%;
+      background: linear-gradient(90deg, rgba(240,182,121,0), #f0b679 50%, rgba(240,182,121,0)); }
+    #s5-g1 { top: 392px; font-size: 66px; }
+    #s5-g2a { top: 372px; font-size: 56px; }
+    #s5-g2b { top: 440px; font-size: 56px; }
+    .gold { color: var(--gold); font-style: italic; font-weight: 600; }
+    #s5-card { position: absolute; left: 300px; top: 520px; width: 480px; height: 720px; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(226, 191, 116, 0.5); background: #0b1430; }
+    #s5-zoom { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    #s5-img { position: absolute; left: 0; top: 0; width: 480px; height: 720px; object-fit: cover; }
+    #s5-tag { position: absolute; left: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: rgba(5, 10, 28, 0.66);
+      font-family: "RN Sans", sans-serif; font-weight: 600; font-size: 28px; color: #f6eedb; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s5-kelak" data-width="1080" data-height="1920">
+    <div id="s5-word" class="s5-line"><span class="ch">K</span><span class="ch">e</span><span class="ch">l</span><span class="ch">a</span><span class="ch">k</span><span class="ch" id="s5-comma">,</span></div>
+    <div id="s5-line"></div>
+    <div id="s5-g1" class="s5-line"><span class="w" id="s5-w-kau">kau</span> <span class="w" id="s5-w-akan">akan</span> <span class="w gold" id="s5-w-dijemput">dijemput</span></div>
+    <div id="s5-g2a" class="s5-line"><span class="w" id="s5-w-untuk">untuk</span> <span class="w" id="s5-w-bertemu">bertemu</span> <span class="w" id="s5-w-dan">dan</span></div>
+    <div id="s5-g2b" class="s5-line"><span class="w" id="s5-w-berada">berada</span> <span class="w gold" id="s5-w-di">di</span> <span class="w gold" id="s5-w-sisinya">sisinya</span></div>
+    <div id="s5-card">
+      <div id="s5-zoom" data-layout-allow-overflow>
+        <img id="s5-img" src="assets/img/masjid-nabawi.jpg" alt="Kubah Hijau dan menara Masjid an-Nabawi" />
+      </div>
+      <div id="s5-tag">Masjid an-Nabawi, Madinah</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const blurIn = (sel, at, d = 0.14) =>
+        tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+      // Scene-local time; scene starts at 16.15 s.
+      // "Kelak": letter by letter, then held through the pause while the dawn rises behind it.
+      tl.fromTo("#s5-word .ch:not(#s5-comma)", { opacity: 0.2, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out", stagger: 0.09 }, 0.15);
+      tl.fromTo("#s5-line", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.4, ease: "power2.inOut" }, 1.2);
+      // It becomes the eyebrow as the image arrives.
+      tl.to("#s5-line", { opacity: 0, duration: 0.25, ease: "power2.in" }, 2.6);
+      tl.to("#s5-word", { y: -340, scale: 0.36, duration: 0.6, ease: "power3.inOut" }, 2.6);
+      tl.to("#s5-word", { color: "#e2bf74", duration: 0.6, ease: "power2.inOut" }, 2.6);
+      tl.set("#s5-comma", { opacity: 1 }, 3.0);
+      // Masjid an-Nabawi rises from the horizon, then a slow zoom-out from the Green Dome to the whole frame.
+      tl.fromTo("#s5-card", { y: 260, opacity: 0, clipPath: "inset(100% 0% 0% 0% round 28px)" },
+        { y: 0, opacity: 1, clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.85, ease: "expo.out" }, 2.7);
+      tl.fromTo("#s5-zoom", { scale: 1.18, x: 43, y: -65 }, { scale: 1, x: 0, y: 0, duration: 3.2, ease: "power2.inOut" }, 3.0);
+      tl.fromTo("#s5-tag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.5);
+      // "kau akan dijemput"
+      blurIn("#s5-w-kau", 2.8);
+      blurIn("#s5-w-akan", 3.0);
+      blurIn("#s5-w-dijemput", 3.15, 0.2);
+      tl.to("#s5-g1 .w", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in", stagger: 0.015 }, 4.38);
+      // "untuk bertemu dan berada di sisinya"
+      blurIn("#s5-w-untuk", 4.55);
+      blurIn("#s5-w-bertemu", 4.65);
+      blurIn("#s5-w-dan", 5.15);
+      blurIn("#s5-w-berada", 5.25);
+      blurIn("#s5-w-di", 5.57);
+      blurIn("#s5-w-sisinya", 5.73, 0.2);
+      // Exit with the camera tilting down to the dunes: everything lifts away.
+      tl.to(["#s5-card", "#s5-g2a", "#s5-g2b", "#s5-word"], { y: "-=320", opacity: 0, duration: 0.3, ease: "power3.in" }, 6.75);
+      window.__timelines["s5-kelak"] = tl;
+    })();
+  </script>
+</template>

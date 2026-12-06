@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Rindu Nabi · Motion Ad 9:16 · v1</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Palette (temporary theme, no brand assets supplied): night navy, gold, cream. */
+      :root {
+        --ground: #050a1c;
+        --ink: #f6eedb;
+        --gold: #e2bf74;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Background world: code-drawn night sky, moon and dunes, with its own camera. -->
+      <div
+        id="sky"
+        data-composition-id="sky"
+        data-composition-src="compositions/sky.html"
+        data-start="0"
+        data-duration="30"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Scenes, back to back, one lane. -->
+      <div
+        id="s1-hook"
+        data-composition-id="s1-hook"
+        data-composition-src="compositions/s1-hook.html"
+        data-start="0"
+        data-duration="4.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s2-dijemput"
+        data-composition-id="s2-dijemput"
+        data-composition-src="compositions/s2-dijemput.html"
+        data-start="4.75"
+        data-duration="3.65"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s3-ubat"
+        data-composition-id="s3-ubat"
+        data-composition-src="compositions/s3-ubat.html"
+        data-start="8.4"
+        data-duration="2.45"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s4-rindu"
+        data-composition-id="s4-rindu"
+        data-composition-src="compositions/s4-rindu.html"
+        data-start="10.85"
+        data-duration="5.3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s5-kelak"
+        data-composition-id="s5-kelak"
+        data-composition-src="compositions/s5-kelak.html"
+        data-start="16.15"
+        data-duration="7.05"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s6-akhirat"
+        data-composition-id="s6-akhirat"
+        data-composition-src="compositions/s6-akhirat.html"
+        data-start="23.2"
+        data-duration="6.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+
+      <!-- Voiceover: "Rakaman Rindu Nabi (1)", untouched wording. Leading 1.9 s of room tone trimmed
+           (no speech there); +2.5 dB gain (1.33) toward social loudness. -->
+      <audio
+        id="vo"
+        class="clip"
+        src="assets/audio/vo_rakaman1.m4a"
+        data-start="0"
+        data-media-start="1.9"
+        data-duration="27.2"
+        data-volume="1.33"
+        data-fade-out="0.8"
+        data-track-index="2"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
