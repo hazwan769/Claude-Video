@@ -23,7 +23,11 @@ LABELS_V2 = [  # third field: what changed since v1 ("" = unchanged)
  ("S6 Takeaway", "'di akhirat' lands", "CHANGED: take 2 timing"), ("S6 Takeaway", "'di akhirat' hold", "CHANGED"),
  ("S6 End card", "calligraphy + title + CTA in", "NEW: CTA proposal"), ("S6 End card", "final frame, CTA hold", "NEW: CTA proposal"),
 ]
-LABELS = {"v1": [l + ("",) for l in LABELS_V1], "v2": LABELS_V2}[ver]
+# v3: only the end card changes visually (name line added; CTA cues 0.05-0.1 s earlier). Music changed (audio only).
+LABELS_V3 = [(sc, note, "") for sc, note, _ in LABELS_V2[:22]] + [
+    ("S6 End card", "calligraphy + title + CTA + name", "NEW: Hazwan Padzil"), ("S6 End card", "final frame, CTA + name hold", "NEW: Hazwan Padzil"),
+]
+LABELS = {"v1": [l + ("",) for l in LABELS_V1], "v2": LABELS_V2, "v3": LABELS_V3}[ver]
 def f(sz, bold=False):
     for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
         if os.path.exists(p): return ImageFont.truetype(p, sz)

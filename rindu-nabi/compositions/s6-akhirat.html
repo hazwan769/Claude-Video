@@ -10,6 +10,7 @@
     #s6-l2 { top: 548px; font-size: 70px; font-style: italic; }
     #s6-l3 { top: 618px; font-size: 124px; font-style: italic; font-weight: 600; color: var(--gold); text-shadow: 0 0 50px rgba(226, 191, 116, 0.3); }
     @font-face { font-family: "RN Sans"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "RN Sans"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
     #s6-cal { position: absolute; left: 340px; top: 352px; width: 400px; height: 397px; }
     #s6-cal img { width: 400px; height: 397px; display: block; }
     #s6-rule { position: absolute; left: 440px; top: 772px; width: 200px; height: 2px; background: linear-gradient(90deg, rgba(226,191,116,0), #e2bf74 50%, rgba(226,191,116,0)); }
@@ -18,6 +19,8 @@
     .s6-cta { font-family: "RN Sans", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.25; color: var(--gold); }
     #s6-cta-1 { top: 910px; }
     #s6-cta-2 { top: 962px; color: var(--ink); }
+    /* Name line (v3): plain text, as requested. */
+    #s6-name { top: 1062px; font-family: "RN Sans", sans-serif; font-weight: 400; font-size: 32px; letter-spacing: 0.14em; color: var(--ink); }
   </style>
   <div id="root" data-composition-id="s6-akhirat" data-width="1080" data-height="1920">
     <div id="s6-l1" class="s6-line"><span class="w" id="s6-w-di1">Di</span> <span class="w" id="s6-w-dunia">dunia</span></div>
@@ -28,6 +31,7 @@
     <div id="s6-title" class="s6-line"><span class="w" id="s6-w-title">Rindu Nabi</span></div>
     <div id="s6-cta-1" class="s6-line s6-cta"><span class="w" id="s6-w-cta1">Perbanyakkan selawat,</span></div>
     <div id="s6-cta-2" class="s6-line s6-cta"><span class="w" id="s6-w-cta2">kongsikan rindu ini.</span></div>
+    <div id="s6-name" class="s6-line"><span class="w" id="s6-w-name">Hazwan Padzil</span></div>
   </div>
   <script>
     (function () {
@@ -48,8 +52,9 @@
       tl.fromTo("#s6-cal", { clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.8, ease: "power2.out" }, 3.95);
       tl.fromTo("#s6-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 4.3);
       blurIn("#s6-w-title", 4.35, 0.22);
-      blurIn("#s6-w-cta1", 4.55, 0.22);
-      blurIn("#s6-w-cta2", 4.7, 0.22);
+      blurIn("#s6-w-cta1", 4.5, 0.22);
+      blurIn("#s6-w-cta2", 4.6, 0.22);
+      tl.fromTo("#s6-w-name", { opacity: 0, filter: "blur(6px)" }, { opacity: 0.78, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 4.64);
       tl.set({}, {}, 6.8);
       window.__timelines["s6-akhirat"] = tl;
     })();

@@ -61,3 +61,22 @@ File: `renders/rindu-nabi_preview_v2.mp4`. Rendered locally with `hyperframes re
 ## Not verified
 - Listening: the audio was measured, not heard (take join, music feel, background noise elsewhere in take 1).
 - Playback on an actual phone and inside the TikTok/Reels/Shorts apps.
+
+## v3 (frame review pending)
+
+What changed from v2. The approved v2 MP4 is kept at renders/rindu-nabi_preview_v2.mp4.
+- **Music:** new original "mendayu" piece, made in code by `tools/gen_music_v3.py`.
+  - G harmonic minor with a Hijaz colour: a ney-like flute with scoops and slow vibrato over a slowly swelling string pad.
+  - The flute phrases sit in the pauses of the voice.
+  - It ends on G major.
+  - The file is assets/audio/music_mendayu_original_v3.mp3 (−22.3 LUFS, peak −11.9 dBFS). The v2 music file is kept.
+  - Ducking points are unchanged.
+- **End card:** adds the plain text line "Hazwan Padzil" (Inter 400, 32 px, cream at 78 %, y 1062), held for about 2.1 s.
+  - To make room, the CTA cues come 0.05–0.1 s earlier (cta1 at 4.50, cta2 at 4.60, name at 4.64, all scene-local).
+- **Frames:** preview/v3: 24 frames on 4 pages. Only #23 and #24 changed (frame #23 is now at 28.3 s so the name is fully in).
+- **Audio preview** (not a video): preview/v3/audio/.
+  - Simulated mix: −17.2 LUFS, sample peak −2.0 dBFS, 0 clipped samples.
+  - Voice is about 14–20 dB above the ducked music in each phrase (measured).
+- **Check:** passes. The warnings are the same three as v2; the end-card line has no warning.
+- **Not done:** no MP4 v3 yet (waiting for frame approval). I measured the audio but have not listened to it.
+- **Note:** a background star sits on the "a" of "Padzil" in the end frames. It is the same seeded star field as v2, which also touches "Perbanyakkan".
