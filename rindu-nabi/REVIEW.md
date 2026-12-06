@@ -42,3 +42,22 @@
 
 ## Licence (owner says: no licence, keep the files)
 Licensed replacements, if wanted later: calligraphy set from an OFL Arabic font (e.g. Amiri or Aref Ruqaa) in gold; Masjid an-Nabawi as a code-drawn silhouette illustration (labelled "Ilustrasi"); the desert card replaced by the code-drawn dunes already in the film.
+
+---
+
+# Preview MP4 · v2 (rendered after frame approval of v2, CTA A)
+
+File: `renders/rindu-nabi_preview_v2.mp4`. Rendered locally with `hyperframes render --fps 30 --quality looks --strict` (HyperFrames 0.10.15, screenshot capture, software GPU, 1 min 54 s). No cloud render.
+
+## Verified on the file
+- ffprobe: H.264 yuv420p 1080×1920, 30/1 fps, 900 frames, 30.000 s; AAC 48 kHz stereo, 30.000 s; 9.4 MB.
+- Full decode with ffmpeg: no errors.
+- Loudness: -17.0 LUFS integrated, LRA 5.9 LU, true peak -1.6 dBTP (simulation predicted -16.9 / -1.5).
+- A/V placement: rendered audio cross-correlated with the planned voice track: 0 ms offset, correlation 0.97–0.99, for take 1 (S1, S4, S5) and take 2 (both phrases). The words therefore land on the visual cues the composition was timed to.
+- Music present in the pauses (about -23 dB RMS), -34 dB in the 0.5 s gap at the take join, fades to -52 dB in the last 0.15 s.
+- 24 frames from the MP4 vs the approved v2 snapshots: PSNR 40.8–44.1 dB (compression differences only).
+- Motion across all 900 frames: still stretches over 1 s only at 25.9–27.1 s (the "di akhirat" hold) and 28.9–30.0 s (the final CTA hold), both intended. The largest frame-to-frame changes fall on the planned transitions (8.3 s whip, 9.33 s punch-in, 10.87 s light flood, 23.1–23.2 s tilt to the dunes).
+
+## Not verified
+- Listening: the audio was measured, not heard (take join, music feel, background noise elsewhere in take 1).
+- Playback on an actual phone and inside the TikTok/Reels/Shorts apps.
