@@ -129,10 +129,10 @@ html = f"""<template>
       tl.to("#sky-cam", {{ scale: 1.0, duration: 2.6, ease: "power2.inOut" }}, 16.15);
       tl.to("#sky-dim", {{ opacity: 0, duration: 1.2, ease: "power2.inOut" }}, 16.15);
       tl.to("#sky-horizon-glow", {{ opacity: 0.6, duration: 2.2, ease: "power2.inOut" }}, 16.4);
-      // S6 "Di dunia": down to the dunes; "dan di akhirat": tilt up to the sky.
+      // S6 "Di dunia": down to the dunes; then the camera tilts up to the sky before "di akhirat" (take 2 timing).
       camTo(1080, 23.0, 0.45, "power3.inOut");
-      camTo(820, 23.95, 1.0, "power2.inOut");
-      tl.to("#sky-horizon-glow", {{ opacity: 0.35, duration: 1.0, ease: "power2.inOut" }}, 23.95);
+      camTo(820, 24.3, 1.0, "power2.inOut");
+      tl.to("#sky-horizon-glow", {{ opacity: 0.35, duration: 1.0, ease: "power2.inOut" }}, 24.3);
       // End card: settle, then dead still.
       tl.to("#sky-cam", {{ scale: 1.03, duration: 2.0, ease: "power2.inOut" }}, 27.0);
       tl.set({{}}, {{}}, 30);

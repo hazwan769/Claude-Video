@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Rindu Nabi · Motion Ad 9:16 · v1</title>
+    <title>Rindu Nabi · Motion Ad 9:16 · v2</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       /* Palette (temporary theme, no brand assets supplied): night navy, gold, cream. */
@@ -130,18 +130,45 @@
         style="z-index: 2"
       ></div>
 
-      <!-- Voiceover: "Rakaman Rindu Nabi (1)", untouched wording. Leading 1.9 s of room tone trimmed
-           (no speech there); +2.5 dB gain (1.33) toward social loudness. -->
+      <!-- Voiceover, take 1: "Rakaman Rindu Nabi (1)", wording unchanged. Leading 1.9 s of room tone trimmed
+           (no speech there). Ends after "...berada di sisinya" (source 24.55 s): its last line carries
+           another person's voice in the background, so that line comes from take 2. +2.5 dB (1.33). -->
       <audio
-        id="vo"
+        id="vo-take1"
         class="clip"
         src="assets/audio/vo_rakaman1.m4a"
         data-start="0"
         data-media-start="1.9"
-        data-duration="27.2"
+        data-duration="22.65"
         data-volume="1.33"
-        data-fade-out="0.8"
+        data-fade-out="0.12"
         data-track-index="2"
+      ></audio>
+      <!-- Voiceover, take 2: "Rakaman Rindu Nabi (2)" = "Di dunia dan di akhirat". Starts 0.2 s before
+           the first word (source 1.35 s) so "Di" lands at 23.35 s, the same pause as in take 1. -->
+      <audio
+        id="vo-take2"
+        class="clip"
+        src="assets/audio/vo_rakaman2.m4a"
+        data-start="23.15"
+        data-media-start="1.35"
+        data-duration="3.43"
+        data-volume="1.33"
+        data-fade-in="0.05"
+        data-fade-out="0.3"
+        data-track-index="2"
+      ></audio>
+      <!-- Music: original calm ambient bed generated in code (tools/gen_music.py), -22 LUFS file.
+           Ducked to 0.38 under the voice (tools/duck_points.py), full in the longer pauses and the end card. -->
+      <audio
+        id="music"
+        class="clip"
+        src="assets/audio/music_calm_original.mp3"
+        data-start="0"
+        data-duration="30"
+        data-volume="1"
+        data-track-index="3"
+        data-automation="{&quot;version&quot;: 1, &quot;lanes&quot;: [{&quot;target&quot;: &quot;volume&quot;, &quot;points&quot;: [{&quot;t&quot;: 0.0, &quot;v&quot;: 0.38}, {&quot;t&quot;: 6.75, &quot;v&quot;: 0.38}, {&quot;t&quot;: 7.35, &quot;v&quot;: 1.0}, {&quot;t&quot;: 8.15, &quot;v&quot;: 1.0}, {&quot;t&quot;: 8.45, &quot;v&quot;: 0.38}, {&quot;t&quot;: 17.6, &quot;v&quot;: 0.38}, {&quot;t&quot;: 18.2, &quot;v&quot;: 1.0}, {&quot;t&quot;: 18.6, &quot;v&quot;: 1.0}, {&quot;t&quot;: 18.9, &quot;v&quot;: 0.38}, {&quot;t&quot;: 26.08, &quot;v&quot;: 0.38}, {&quot;t&quot;: 26.68, &quot;v&quot;: 1.0}, {&quot;t&quot;: 30.0, &quot;v&quot;: 1.0}]}]}"
       ></audio>
     </div>
     <script>

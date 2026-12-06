@@ -9,37 +9,47 @@
     #s6-l1 { top: 400px; font-size: 110px; font-weight: 700; }
     #s6-l2 { top: 548px; font-size: 70px; font-style: italic; }
     #s6-l3 { top: 618px; font-size: 124px; font-style: italic; font-weight: 600; color: var(--gold); text-shadow: 0 0 50px rgba(226, 191, 116, 0.3); }
-    #s6-cal { position: absolute; left: 340px; top: 392px; width: 400px; height: 397px; }
+    @font-face { font-family: "RN Sans"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+    #s6-cal { position: absolute; left: 340px; top: 352px; width: 400px; height: 397px; }
     #s6-cal img { width: 400px; height: 397px; display: block; }
-    #s6-rule { position: absolute; left: 440px; top: 818px; width: 200px; height: 2px; background: linear-gradient(90deg, rgba(226,191,116,0), #e2bf74 50%, rgba(226,191,116,0)); }
-    #s6-title { top: 846px; font-size: 64px; font-style: italic; }
+    #s6-rule { position: absolute; left: 440px; top: 772px; width: 200px; height: 2px; background: linear-gradient(90deg, rgba(226,191,116,0), #e2bf74 50%, rgba(226,191,116,0)); }
+    #s6-title { top: 792px; font-size: 64px; font-style: italic; }
+    /* CTA (proposal, v2): edit the two lines below to change it. */
+    .s6-cta { font-family: "RN Sans", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.25; color: var(--gold); }
+    #s6-cta-1 { top: 910px; }
+    #s6-cta-2 { top: 962px; color: var(--ink); }
   </style>
   <div id="root" data-composition-id="s6-akhirat" data-width="1080" data-height="1920">
     <div id="s6-l1" class="s6-line"><span class="w" id="s6-w-di1">Di</span> <span class="w" id="s6-w-dunia">dunia</span></div>
     <div id="s6-l2" class="s6-line"><span class="w" id="s6-w-dan">dan</span></div>
     <div id="s6-l3" class="s6-line"><span class="w" id="s6-w-di2">di</span> <span class="w" id="s6-w-akhirat">akhirat</span></div>
-    <div id="s6-cal"><img src="assets/img/kaligrafi-muhammad-cutout.png" alt="Kaligrafi nama Muhammad" /></div>
+    <div id="s6-cal"><img src="assets/img/kaligrafi-muhammad-cutout-v2.png" alt="Kaligrafi nama Muhammad" /></div>
     <div id="s6-rule"></div>
     <div id="s6-title" class="s6-line"><span class="w" id="s6-w-title">Rindu Nabi</span></div>
+    <div id="s6-cta-1" class="s6-line s6-cta"><span class="w" id="s6-w-cta1">Perbanyakkan selawat,</span></div>
+    <div id="s6-cta-2" class="s6-line s6-cta"><span class="w" id="s6-w-cta2">kongsikan rindu ini.</span></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       const blurIn = (sel, at, d = 0.16) =>
         tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
-      // Scene-local time; scene starts at 23.2 s. Camera is on the dunes ("dunia").
+      // Scene-local time; scene starts at 23.2 s. VO here is take 2: "Di dunia dan ... di akhirat".
+      // Camera is on the dunes ("dunia").
       blurIn("#s6-w-di1", 0.15);
       blurIn("#s6-w-dunia", 0.4);
-      blurIn("#s6-w-dan", 0.6);
-      // The sky camera tilts up (0.75 to 1.75 s) as "di akhirat" is said.
-      tl.fromTo("#s6-l3", { y: -40 }, { y: 0, duration: 0.9, ease: "power2.out" }, 1.5);
-      blurIn("#s6-w-di2", 1.5, 0.2);
-      blurIn("#s6-w-akhirat", 1.62, 0.25);
-      // Takeaway holds about 2 s, then the end card: the calligraphy and the topic.
-      tl.to("#s6-l1 .w, #s6-l2 .w, #s6-l3 .w", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.03 }, 3.85);
-      tl.fromTo("#s6-cal", { clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1.0, ease: "power2.out" }, 4.05);
-      tl.fromTo("#s6-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, 4.6);
-      blurIn("#s6-w-title", 4.75, 0.22);
+      blurIn("#s6-w-dan", 0.7);
+      // The sky camera tilts up (1.1 to 2.1 s); "di akhirat" lands as it is said (2.0 s).
+      tl.fromTo("#s6-l3", { y: -40 }, { y: 0, duration: 0.9, ease: "power2.out" }, 2.0);
+      blurIn("#s6-w-di2", 2.0, 0.2);
+      blurIn("#s6-w-akhirat", 2.2, 0.25);
+      // Takeaway holds about 1.7 s; the CTA then holds 2 s+, then the end card: calligraphy, topic, CTA.
+      tl.to("#s6-l1 .w, #s6-l2 .w, #s6-l3 .w", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", stagger: 0.03 }, 3.9);
+      tl.fromTo("#s6-cal", { clipPath: "inset(100% 0% 0% 0%)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.8, ease: "power2.out" }, 3.95);
+      tl.fromTo("#s6-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 4.3);
+      blurIn("#s6-w-title", 4.35, 0.22);
+      blurIn("#s6-w-cta1", 4.55, 0.22);
+      blurIn("#s6-w-cta2", 4.7, 0.22);
       tl.set({}, {}, 6.8);
       window.__timelines["s6-akhirat"] = tl;
     })();
