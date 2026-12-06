@@ -1,0 +1,4 @@
+# HyperFrames render temp files
+renders/work-*/
+renders/.*.hf-transaction-*/
+.hyperframes/
