@@ -80,3 +80,13 @@ What changed from v2. The approved v2 MP4 is kept at renders/rindu-nabi_preview_
 - **Check:** passes. The warnings are the same three as v2; the end-card line has no warning.
 - **Not done:** no MP4 v3 yet (waiting for frame approval). I measured the audio but have not listened to it.
 - **Note:** a background star sits on the "a" of "Padzil" in the end frames. It is the same seeded star field as v2, which also touches "Perbanyakkan".
+
+### v3b: quieter music (audio only, frames same as v3)
+The owner's v3 feedback was "tak suka muzik ni bunyi macam ganggu voice" (doesn't like the music, it sounds like it interferes with the voice). Changes in `tools/gen_music_v4.py`, output assets/audio/music_mendayu_original_v4.mp3 (−23.3 LUFS):
+- The flute plays only in the two long pauses and on the end card, and stops at least 0.5 s before the voice comes back.
+- The pad is softer and darker (low-pass at 900 Hz, no tremolo or swell).
+- The reverb is shorter (RT 2.4 s).
+- The music has about 0 % of its energy in the 1–4 kHz speech band.
+- The music ducks to 0.28 under the voice (was 0.38).
+- Simulated mix: −17.3 LUFS, peak −2.1 dBFS, 0 clipped samples. Voice is 18.6–22.9 dB above the music in each phrase (v3: 14–20 dB).
+- The v3 music file is kept. Measured only; not listened to.
