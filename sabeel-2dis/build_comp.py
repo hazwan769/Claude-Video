@@ -22,7 +22,7 @@ TS = 37.667  # talk start; caption times below are TALK SOURCE seconds (+TS)
 CAPS = [
  (0.00, ["ASSALAMUALAIKUM", "WARAHMATULLAHI WABARAKATUH"]),
  (1.90, ["TERIMA KASIH KEPADA", "TUAN-TUAN, PUAN-PUAN"]),
- (3.68, ["MAK AYAH, ABANG KAKAK", "SEMUA PARA JEMAAH"]),
+ (3.68, ["MAK AYAH, ABANG AKAK", "SEMUA PARA JEMAAH"]),
  (5.50, ["DAN AHLI KELUARGA", "YANG BERADA DI [MALAYSIA]"]),
  (7.84, ["[ALHAMDULILLAH]", "TERIMA KASIH KERANA"]),
  (9.30, ["TURUT MENYUMBANGKAN", "[WAKAF AL-QURAN]"]),
@@ -162,7 +162,7 @@ page = f'''<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.3f}" data-width="1080" data-height="1920">
 {chr(10).join(els)}
-      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="3" data-volume="1"></audio>
+      <audio id="mix" src="assets/mix_voiceonly.wav" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="3" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
