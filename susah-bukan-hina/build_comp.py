@@ -59,7 +59,7 @@ for k, (s, lines, pos) in enumerate(CAPS):
         t, txt = (s, ln) if isinstance(ln, str) else ln
         inner += f'<div class="ln l{j}">{render_text(txt)}</div>'
         anim.append(f'tl.fromTo("#c{k} .l{j}", {{scale: 0.8, opacity: 0}}, {{scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2)"}}, {t:.2f});')
-    caps.append(f'<div id="c{k}" class="clip cap {pos}" data-layout-allow-on-face data-layout-allow-safe-zone data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="3"><div class="cap-in">{inner}</div></div>')
+    caps.append(f'<div id="c{k}" class="clip cap {pos}" data-layout-allow-on-face data-start="{s:.2f}" data-duration="{e-s:.2f}" data-track-index="3"><div class="cap-in">{inner}</div></div>')
 
 A = lambda s: anim.append(s)
 
@@ -74,10 +74,12 @@ A('tl.to("#dim", {opacity: 0.66, duration: 0.35}, 16.75); tl.to("#dim", {opacity
 A('tl.to("#grad", {opacity: 1, duration: 0.4}, 27.70); tl.to("#grad", {opacity: 0, duration: 0.4}, 35.15);')
 A('tl.to("#grad", {opacity: 1, duration: 0.4}, 38.00); tl.to("#grad", {opacity: 0, duration: 0.4}, 50.55);')
 
+A('tl.to("#hook", {opacity: 0, y: -16, duration: 0.3}, 6.65);')
+
 # ---- (b) location tag + arrow to the Kaabah the speaker refers to
 A('tl.fromTo("#tag", {y: -24, opacity: 0}, {y: 0, opacity: 1, duration: 0.3, ease: "power2.out"}, 7.80);')
 A('tl.to("#tag", {opacity: 0, duration: 0.3}, 13.20);')
-A('tl.fromTo("#kb .kbl", {y: -16, opacity: 0}, {y: 0, opacity: 1, duration: 0.25, ease: "power2.out"}, 12.30);')
+A('tl.fromTo("#kb .kbl", {y: 16, opacity: 0}, {y: 0, opacity: 1, duration: 0.25, ease: "power2.out"}, 12.30);')
 A('tl.fromTo("#kb path", {strokeDashoffset: 160}, {strokeDashoffset: 0, duration: 0.35, ease: "power2.out"}, 12.40);')
 A('tl.to("#kb", {opacity: 0, duration: 0.3}, 13.90);')
 
@@ -95,20 +97,19 @@ def pair(side, w1, t_in, t_line, t_bukan, t_bermakna, t_w2):
     # the second word lands detached: muted, tilted, no longer on the line
     A(f'tl.fromTo("{p} .bot", {{y: -40, opacity: 0, rotation: 0}}, {{y: 14, opacity: 0.55, rotation: {6 if side=="L" else -6}, duration: 0.5, ease: "power2.out"}}, {t_w2:.2f});')
 pair("L", "SUSAH", 17.40, 17.72, 18.06, 18.44, 19.32)
-A('tl.to("#bL", {opacity: 0.38, duration: 0.3}, 20.30);')
+A('tl.to("#bL", {x: -70, opacity: 0, duration: 0.3, ease: "power2.in"}, 20.15);')
 pair("R", "SENANG", 20.45, 20.62, 20.96, 21.36, 22.04)
-A('tl.to("#bL", {opacity: 1, duration: 0.25}, 22.20);')
 A('tl.to("#kB", {opacity: 0, duration: 0.3}, 22.90);')
 
 # ---- (e) block C: IMAN rises above the KITA baseline; UJIAN sinks below it and grows heavier.
 A('tl.fromTo("#base", {scaleX: 0}, {scaleX: 1, duration: 0.4, ease: "power2.out"}, 27.70);')
-A('tl.fromTo("#iman", {y: 200, opacity: 0}, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"}, 27.96);')
+A('tl.fromTo("#iman", {y: 160, opacity: 0}, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"}, 27.96);')
 A('tl.fromTo("#ibar", {scaleY: 0}, {scaleY: 1, duration: 1.2, ease: "power2.out"}, 27.96);')
 A('tl.fromTo("#kita", {opacity: 0, x: 20}, {opacity: 1, x: 0, duration: 0.25}, 29.78);')
 A('tl.fromTo("#ujian", {y: -30, opacity: 0, fontWeight: 300}, {y: 0, opacity: 1, fontWeight: 300, duration: 0.3, ease: "power2.out"}, 32.12);')
-A('tl.to("#ujian", {fontWeight: 650, y: 80, duration: 0.45, ease: "power2.in"}, 32.74);')
+A('tl.to("#ujian", {fontWeight: 650, y: 70, duration: 0.45, ease: "power2.in"}, 32.74);')
 A('tl.fromTo("#ubar", {scaleY: 0}, {scaleY: 0.5, duration: 0.45, ease: "power2.in"}, 32.74);')
-A('tl.to("#ujian", {fontWeight: 900, y: 160, scale: 1.08, duration: 0.42, ease: "power2.in"}, 34.12);')
+A('tl.to("#ujian", {fontWeight: 900, y: 128, scale: 1.04, duration: 0.42, ease: "power2.in"}, 34.12);')
 A('tl.to("#ubar", {scaleY: 1, duration: 0.42, ease: "power2.in"}, 34.12);')
 A('tl.fromTo("#ujian .sq", {scaleY: 1}, {scaleY: 0.9, duration: 0.08, yoyo: true, repeat: 1}, 34.54);')
 A('tl.to("#kC", {opacity: 0, duration: 0.3}, 35.10);')
@@ -149,63 +150,67 @@ page = f'''<!doctype html>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       body {{ font-family: "Montserrat", sans-serif; color: #fff; }}
+      /* Safe area shared by TikTok, Reels and Shorts on 1080x1920: y 288-1248, x 120-888 (x 120-780 below y 840). */
       #v0 {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 38%; }}
       #dim {{ position: absolute; inset: 0; background: #07080b; opacity: 0; z-index: 1; }}
-      #grad {{ position: absolute; left: 0; right: 0; bottom: 0; height: 1080px; opacity: 0; z-index: 1;
-               background: linear-gradient(to bottom, rgba(7,8,11,0) 0%, rgba(7,8,11,0.72) 34%, rgba(7,8,11,0.88) 100%); }}
-      /* captions */
-      .cap {{ position: absolute; left: 50px; right: 50px; height: 280px; display: flex; align-items: center; justify-content: center; z-index: 5; }}
-      .cap.b {{ top: 1160px; }}
-      .cap.t {{ top: 190px; }} .cap.t .cap-in {{ font-size: 62px; }}
-      .cap-in {{ text-align: center; font-weight: 900; font-size: 70px; line-height: 1.08; letter-spacing: 0.5px;
-                 -webkit-text-stroke: 11px #000; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.5); }}
+      #grad {{ position: absolute; left: 0; right: 0; bottom: 0; height: 1400px; opacity: 0; z-index: 1;
+               background: linear-gradient(to bottom, rgba(7,8,11,0) 0%, rgba(7,8,11,0.68) 18%, rgba(7,8,11,0.86) 45%, rgba(7,8,11,0.9) 100%); }}
+      /* captions: bottom set ends at y 1245 inside x 120-780; top set starts at y 290 inside x 120-888 */
+      .cap {{ position: absolute; left: 120px; width: 660px; height: 300px; display: flex; justify-content: center; z-index: 5; }}
+      .cap.b {{ top: 945px; align-items: flex-end; }}
+      .cap.t {{ top: 304px; width: 768px; align-items: flex-start; }} .cap.t .cap-in {{ font-size: 56px; }}
+      .cap-in {{ text-align: center; font-weight: 900; font-size: 60px; line-height: 1.1; letter-spacing: 0.3px;
+                 -webkit-text-stroke: 9px #000; paint-order: stroke fill; text-shadow: 0 5px 16px rgba(0,0,0,0.5); }}
       .ln {{ display: block; white-space: nowrap; }}
       .hl {{ color: #F2C14E; }}
+      /* opening line, quoted from the speaker (16.76 s source), for the first frame / cover */
+      #hook {{ position: absolute; left: 120px; width: 768px; top: 300px; text-align: center; z-index: 6; font-weight: 900; line-height: 1.04;
+               -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.5); }}
+      #hook .h1 {{ font-size: 74px; }} #hook .h2 {{ font-size: 74px; color: #F2C14E; }}
       /* (b) location */
-      #tag {{ position: absolute; top: 80px; left: 46px; z-index: 6; }}
-      #tag .pill {{ display: flex; align-items: center; gap: 12px; padding: 14px 28px 14px 20px; border-radius: 999px;
-                   background: rgba(0,0,0,0.58); font-weight: 800; font-size: 38px; letter-spacing: 1px; }}
-      #tag svg {{ width: 38px; height: 38px; }}
-      #kb {{ position: absolute; left: 640px; top: 150px; width: 320px; height: 240px; z-index: 6; }}
-      #kb .kbl {{ position: absolute; left: 50px; top: 0; padding: 10px 24px; border-radius: 14px; background: rgba(0,0,0,0.62);
-                  font-weight: 900; font-size: 40px; letter-spacing: 3px; color: #F2C14E; }}
-      #kb svg {{ position: absolute; left: 0; top: 0; width: 320px; height: 240px; overflow: visible; }}
+      #tag {{ position: absolute; top: 300px; left: 120px; z-index: 6; }}
+      #tag .pill {{ display: flex; align-items: center; gap: 10px; padding: 12px 24px 12px 18px; border-radius: 999px;
+                   background: rgba(0,0,0,0.6); font-weight: 800; font-size: 34px; letter-spacing: 1px; }}
+      #tag svg {{ width: 34px; height: 34px; }}
+      #kb {{ position: absolute; left: 650px; top: 560px; width: 230px; height: 190px; z-index: 6; }}
+      #kb .kbl {{ position: absolute; left: 0; top: 118px; padding: 8px 20px; border-radius: 14px; background: rgba(0,0,0,0.66);
+                  font-weight: 900; font-size: 38px; letter-spacing: 3px; color: #F2C14E; }}
+      #kb svg {{ position: absolute; left: 0; top: 0; width: 230px; height: 190px; overflow: visible; }}
       #kb path {{ fill: none; stroke: #F2C14E; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 160; }}
-      /* (d) block B */
+      /* (d) block B: one column centred on x 450, y 330-860 */
       #kB {{ position: absolute; inset: 0; z-index: 4; }}
-      .bcol {{ position: absolute; top: 520px; width: 540px; height: 900px; display: flex; flex-direction: column; align-items: center; }}
-      .bcol.L {{ left: 60px; }} .bcol.R {{ left: 480px; }}
-      .bw {{ font-weight: 900; font-size: 90px; letter-spacing: -1px; line-height: 1; }}
+      .bcol {{ position: absolute; top: 330px; left: 120px; width: 660px; height: 560px; display: flex; flex-direction: column; align-items: center; }}
+      .bw {{ font-weight: 900; font-size: 96px; letter-spacing: -1px; line-height: 1; }}
       .bw.top {{ color: #fff; }}
       .bw.bot {{ color: #b9bcc4; margin-top: 10px; }}
-      .link {{ position: relative; width: 8px; height: 380px; margin-top: 22px; }}
-      .seg {{ position: absolute; left: 0; width: 8px; height: 190px; background: #F2C14E; border-radius: 4px; transform-origin: 50% 0%; }}
-      .sa {{ top: 0; }} .sb {{ top: 190px; }}
-      .mid {{ position: absolute; top: 250px; width: 540px; display: flex; flex-direction: column; align-items: center; gap: 6px; }}
+      .link {{ position: relative; width: 8px; height: 300px; margin-top: 20px; }}
+      .seg {{ position: absolute; left: 0; width: 8px; height: 150px; background: #F2C14E; border-radius: 4px; transform-origin: 50% 0%; }}
+      .sa {{ top: 0; }} .sb {{ top: 150px; }}
+      .mid {{ position: absolute; top: 196px; left: 0; width: 660px; display: flex; flex-direction: column; align-items: center; gap: 6px; }}
       .mid span {{ display: block; font-weight: 800; font-size: 40px; letter-spacing: 6px; color: #F2C14E; background: rgba(7,8,11,0.85); padding: 4px 14px; }}
-      /* (e) block C */
+      /* (e) block C: KITA baseline at y 1000 */
       #kC {{ position: absolute; inset: 0; z-index: 4; }}
-      #base {{ position: absolute; left: 110px; width: 860px; top: 1330px; height: 4px; background: rgba(255,255,255,0.7); transform-origin: 0 50%; }}
-      #kita {{ position: absolute; left: 836px; top: 1282px; font-weight: 800; font-size: 34px; letter-spacing: 4px; color: rgba(255,255,255,0.85); }}
-      #ibar {{ position: absolute; left: 323px; top: 1100px; width: 14px; height: 230px; background: #F2C14E; transform-origin: 50% 100%; border-radius: 7px 7px 0 0; }}
-      #iman {{ position: absolute; left: 130px; width: 400px; top: 980px; text-align: center; font-weight: 900; font-size: 112px; line-height: 1; color: #F2C14E; }}
-      #ubar {{ position: absolute; left: 653px; top: 1334px; width: 14px; height: 170px; background: #d9dbe0; transform-origin: 50% 0%; border-radius: 0 0 7px 7px; }}
-      #ujian {{ position: absolute; left: 430px; width: 460px; top: 1360px; text-align: center; font-size: 112px; line-height: 1; color: #fff; }}
+      #base {{ position: absolute; left: 140px; width: 620px; top: 1000px; height: 4px; background: rgba(255,255,255,0.7); transform-origin: 0 50%; }}
+      #kita {{ position: absolute; left: 676px; top: 956px; font-weight: 800; font-size: 32px; letter-spacing: 4px; color: rgba(255,255,255,0.85); }}
+      #ibar {{ position: absolute; left: 293px; top: 836px; width: 14px; height: 164px; background: #F2C14E; transform-origin: 50% 100%; border-radius: 7px 7px 0 0; }}
+      #iman {{ position: absolute; left: 120px; width: 360px; top: 742px; text-align: center; font-weight: 900; font-size: 86px; line-height: 1; color: #F2C14E; }}
+      #ubar {{ position: absolute; left: 593px; top: 1004px; width: 14px; height: 130px; background: #d9dbe0; transform-origin: 50% 0%; border-radius: 0 0 7px 7px; }}
+      #ujian {{ position: absolute; left: 420px; width: 360px; top: 1022px; text-align: center; font-size: 82px; line-height: 1; color: #fff; }}
       #ujian .sq {{ display: inline-block; transform-origin: 50% 100%; }}
-      /* (f)+(g) block D/E */
+      /* (f)+(g) block D/E: y 722-1215, centred on x 450 */
       #kDE {{ position: absolute; inset: 0; z-index: 4; }}
-      #list {{ position: absolute; left: 0; right: 0; top: 990px; transform-origin: 50% 0%; text-align: center; }}
-      #list div {{ font-weight: 900; font-size: 78px; line-height: 88px; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }}
-      #box {{ position: absolute; left: 250px; width: 580px; top: 968px; height: 262px; border: 4px solid rgba(255,255,255,0.75); border-radius: 22px; }}
-      #hang {{ position: absolute; left: 290px; width: 500px; top: 1230px; height: 260px; transform-origin: 50% 0%; }}
-      #hang .str {{ position: absolute; left: 248px; top: 0; width: 4px; height: 44px; background: rgba(255,255,255,0.75); }}
-      #hang .card {{ position: absolute; left: 0; top: 44px; width: 500px; height: 150px; border-radius: 20px; display: flex; align-items: center;
-                     justify-content: center; font-weight: 900; font-size: 92px; letter-spacing: 2px; }}
-      #face-a {{ background: #2a2c31; color: #a9acb4; border: 3px solid #4a4d55; }}
+      #list {{ position: absolute; left: 120px; width: 660px; top: 740px; transform-origin: 50% 0%; text-align: center; }}
+      #list div {{ font-weight: 900; font-size: 56px; line-height: 66px; white-space: nowrap; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }}
+      #box {{ position: absolute; left: 230px; width: 440px; top: 722px; height: 200px; border: 4px solid rgba(255,255,255,0.75); border-radius: 20px; }}
+      #hang {{ position: absolute; left: 250px; width: 400px; top: 922px; height: 160px; transform-origin: 50% 0%; }}
+      #hang .str {{ position: absolute; left: 198px; top: 0; width: 4px; height: 36px; background: rgba(255,255,255,0.75); }}
+      #hang .card {{ position: absolute; left: 0; top: 36px; width: 400px; height: 116px; border-radius: 18px; display: flex; align-items: center;
+                     justify-content: center; font-weight: 900; font-size: 72px; letter-spacing: 2px; }}
+      #face-a {{ background: #2a2c31; color: #b4b7bf; border: 3px solid #4a4d55; }}
       #face-b {{ background: #F2C14E; color: #14110a; transform: scaleX(0); }}
-      #e1, #e2 {{ position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; }}
-      #e1 {{ top: 1452px; font-size: 52px; letter-spacing: 3px; color: #fff; }}
-      #e2 {{ top: 1516px; font-size: 76px; color: #F2C14E; }}
+      #e1, #e2 {{ position: absolute; left: 120px; width: 660px; text-align: center; font-weight: 900; white-space: nowrap; }}
+      #e1 {{ top: 1090px; font-size: 40px; letter-spacing: 3px; color: #fff; }}
+      #e2 {{ top: 1140px; font-size: 60px; color: #F2C14E; }}
     </style>
   </head>
   <body>
@@ -214,21 +219,22 @@ page = f'''<!doctype html>
       <div id="dim" class="clip" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="1"></div>
       <div id="grad" class="clip" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="2"></div>
       {chr(10).join("      " + c for c in caps).strip()}
-      <div id="tag" class="clip" data-layout-allow-safe-zone data-start="7.80" data-duration="5.70" data-track-index="4"><div class="pill">{PIN}PERKARANGAN TAWAF</div></div>
-      <div id="kb" class="clip" data-layout-allow-safe-zone data-start="12.30" data-duration="1.95" data-track-index="5">
+      <div id="hook" class="clip" data-start="0" data-duration="7.00" data-track-index="10"><div class="h1">SUSAH BUKAN</div><div class="h2">BERMAKNA HINA</div></div>
+      <div id="tag" class="clip" data-start="7.80" data-duration="5.70" data-track-index="4"><div class="pill">{PIN}PERKARANGAN TAWAF</div></div>
+      <div id="kb" class="clip" data-start="12.30" data-duration="1.95" data-track-index="5">
         <div class="kbl">KAABAH</div>
-        <svg viewBox="0 0 320 240"><path d="M150 78 C 160 130, 170 160, 160 205 M 140 185 L 160 207 L 178 183" /></svg>
+        <svg viewBox="0 0 230 190"><path d="M112 112 C 118 84, 108 52, 112 14 M 92 36 L 112 12 L 132 36" /></svg>
       </div>
-      <div id="kB" class="clip" data-layout-allow-safe-zone data-start="16.75" data-duration="6.50" data-track-index="6">
+      <div id="kB" class="clip" data-start="16.75" data-duration="6.50" data-track-index="6">
         {bcol("L", "SUSAH", "HINA")}
         {bcol("R", "SENANG", "MULIA")}
       </div>
-      <div id="kC" class="clip" data-layout-allow-safe-zone data-start="27.70" data-duration="7.75" data-track-index="7">
+      <div id="kC" class="clip" data-start="27.70" data-duration="7.75" data-track-index="7">
         <div id="base"></div><div id="kita">KITA</div>
         <div id="ibar"></div><div id="iman">IMAN</div>
         <div id="ubar"></div><div id="ujian"><span class="sq">UJIAN</span></div>
       </div>
-      <div id="kDE" class="clip" data-layout-allow-safe-zone data-start="38.12" data-duration="12.70" data-track-index="8">
+      <div id="kDE" class="clip" data-start="38.12" data-duration="12.70" data-track-index="8">
         <div id="list"><div id="li0">SUSAH</div><div id="li1">MISKIN</div><div id="li2">TAK ADA HARTA</div><div id="li3">TAK CUKUP MAKAN</div></div>
         <div id="box"></div>
         <div id="hang"><div class="str"></div><div class="card" id="face-a">HINA</div><div class="card" id="face-b">DIPILIH</div></div>
