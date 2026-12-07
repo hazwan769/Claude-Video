@@ -34,3 +34,9 @@ Sources (Google Drive folder, not committed). H.264 1080x1920 30fps copies in `a
 - `build_comp.py index.html`: captions (paper strip), cutout headlines "16 NASKHAH AL-QURAN" / "10 KURSI",
   analogy chain (GUNA / BACA links, then a PAHALA ribbon that runs past the frame edge, HINGGA AKHIRAT), section labels.
 - Contact sheet: `preview/contact_sheet_v1.jpg` (`sheet.py <snapshot dir> <out>`). Audio previews: `preview/*.mp3`.
+
+## Final (approved)
+- `npx hyperframes@0.10.15 render . -o preview/sabeel_wakaf_FINAL.mp4 --quality delivery`, then remux `+faststart`:
+  1080x1920 30fps H.264 High, 95.83 s, 248 MB, -13.7 LUFS, peak -1.0 dBFS.
+- `preview/sabeel_wakaf_FINAL_sosial.mp4`: x264 slow CRF 21, maxrate 8M, AAC 192k, faststart: 89 MB.
+- Neither MP4 is committed (`*.mp4` is ignored).
