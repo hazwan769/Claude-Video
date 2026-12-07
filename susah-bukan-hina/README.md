@@ -1,0 +1,15 @@
+# Susah bukan tanda Hina: edit (HyperFrames)
+
+- Source: "Susah bukan tanda Hina.mp4" (Google Drive), 61.09 s, one continuous selfie take (HEVC, rotated to 1080x1920). Not committed; the original is untouched.
+- Cut: source 0.50-59.50 only (head silence and the falling camera at the end removed). Edit = 59.00 s, edit time = source - 0.50.
+- Working copy: H.264 CRF 17 `footage_voiceclean.mp4` (video from the trim, audio = cleaned voice below).
+- `transcript_asal.json`: Whisper large-v3 on the original. `transcript_edit.json`: on the cleaned, trimmed voice. Captions write "tuan-tuan puan-puan" (confirmed by the speaker; Whisper heard "perempuan").
+- `build_comp.py index.html` generates the composition: captions, (b) location tag + Kaabah arrow, (c)/(g) punch-ins 1.08x,
+  (d) broken-equation SUSAH/HINA, SENANG/MULIA, (e) IMAN rises / UJIAN sinks and gets heavier around a KITA baseline,
+  (f) stacked list of hardships, (g) the tag on that list flips HINA -> DIPILIH.
+- Contact sheet: `../preview/susah-bukan-hina_contact_v1.jpg` (`sheet.py`, frames from `hyperframes snapshot`).
+
+## Audio
+- Voice was -24.8 LUFS (no mic). `dfn.py`: DeepFilterNet3 (weights from Hugging Face `fal/DeepFilterNet3`, safetensors saved as `checkpoints/model_120.ckpt.best`), `atten_lim_db=24`. Noise floor p5 -31.5 dB -> -54 dB.
+- Then `highpass 90 Hz, EQ -2 dB @250 Hz, +3 dB @3 kHz, acompressor (-24 dB, 3:1, makeup 4), alimiter`, two-pass `loudnorm` -14 LUFS, +1.6 dB and limiter: -14.6 LUFS.
+- Music: `music_sad.py` synthesizes an original sad, calm pad (A minor, Am9-Fmaj9-Dm9-Esus4, slow descending bell line, long reverb). `python3 music_sad.py raw.wav 59.0`, then EQ -4 dB @2.2 kHz and loudnorm -29 LUFS -> `assets/music_sad.wav` (not committed).
