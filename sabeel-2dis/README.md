@@ -1,0 +1,29 @@
+# Sabeel 2 Disember + Wakaf: edit (HyperFrames)
+
+Sources (Google Drive folder, not committed). H.264 1080x1920 30fps copies in `assets/` (ignored):
+`sabeel.mp4` (Sabeel 2 Disember.mov), `agih.mp4` (VID-20261207-WA0070), `waqaf_talk.mp4` (VID_20261207_164123),
+`kursi84.mp4` (VID-20261207-WA0085), `quran_rak.mp4` (VID-20261207-WA0081).
+
+## Sequence (edit time | source)
+| edit | source | |
+|---|---|---|
+| 0.000–20.667 | Sabeel 0.000–20.667 | edited Sabeel video, old song removed (muted) |
+| 20.667–25.667 | WA0070 76.0–81.0 | wide, crowd at the masjid |
+| 25.667–33.667 | WA0070 57.0–65.0 | team opens boxes |
+| 33.667–37.667 | WA0070 87.5–91.5 | handing out packs |
+| 37.667–71.967 | 164123 0.00–34.30 | Ustaz: waqf thanks (voice kept) |
+| 71.967–83.837 | WA0085 0.00–11.87 | kursi, gate 84 |
+| 83.837–94.337 | WA0081 0.00–10.50 | Quran on the shelf |
+| 94.337–95.803 | Sabeel 20.667–22.133 | Sabeel's own "Terima Kasih" card, moved to the end |
+
+## Audio
+- `nasyid.py`: original nasyid-style instrumental, synthesized (no samples, no existing song). Maqam Hijaz on D, 84 BPM,
+  maqsum on a synthesized daf, humming choir pad, ney-like melody; the melody rests during the talk.
+  `python3 nasyid.py assets/nasyid_raw.wav 95.80 37.667 71.47`
+- `mix.sh`: voice (highpass 80 Hz, compressor, two-pass loudnorm) + music ducked -14 dB under the voice → `assets/mix.wav`, -14 LUFS, peak -1 dB.
+  Ambient sound of the B-roll clips is not used.
+
+## Visuals
+- `build_comp.py index.html`: captions (paper strip), cutout headlines "16 NASKHAH AL-QURAN" / "10 KURSI",
+  analogy chain (GUNA / BACA links, then a PAHALA ribbon that runs past the frame edge, HINGGA AKHIRAT), section labels.
+- Contact sheet: `preview/contact_sheet_v1.jpg` (`sheet.py <snapshot dir> <out>`). Audio previews: `preview/*.mp3`.
