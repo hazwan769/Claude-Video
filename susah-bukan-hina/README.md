@@ -24,3 +24,7 @@
 - `npx hyperframes@0.10.15 render . -o renders/susah-bukan-hina_preview_v1.mp4 --fps 30 --quality looks --keyframe-interval 2`
 - Output: H.264 High 1080x1920 30 fps yuv420p, AAC 48 kHz stereo, 59.00 s, 16.7 Mb/s (124 MB), -14.5 LUFS, peak -3.3 dBTP. Not committed (*.mp4 ignored).
 - Light review copy: `../preview/susah-bukan-hina_preview_v1_ringan.mp4` (CRF 23, 33 MB, audio copied).
+
+## Final (approved)
+- `npx hyperframes@0.10.15 render . -o renders/susah-bukan-hina_FINAL.mp4 --fps 30 --quality delivery --keyframe-interval 2`
+- H.264 High 1080x1920 30 fps yuv420p, AAC 48 kHz stereo, 59.00 s, 19.4 Mb/s (143 MB), -14.5 LUFS, peak -3.3 dBTP. Full decode check passed. Not committed (*.mp4 ignored).
