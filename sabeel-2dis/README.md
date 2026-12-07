@@ -23,6 +23,13 @@ Sources (Google Drive folder, not committed). H.264 1080x1920 30fps copies in `a
 - `mix.sh`: voice (highpass 80 Hz, compressor, two-pass loudnorm) + music ducked -14 dB under the voice → `assets/mix.wav`, -14 LUFS, peak -1 dB.
   Ambient sound of the B-roll clips is not used.
 
+## v2 audio: Maher Zain, "Rahmatun Lil Alameen" (chorus)
+- The original nasyid (v1) was rejected. The user supplied the song in the Drive folder (not committed; licensing is the user's responsibility).
+- Excerpt: song 115.87-211.67 s, played straight through (no splices): chorus 2, the "Muhammad, Muhammad" chant, final chorus,
+  ending after the line "ataita bissalami wal huda, Muhammad". Fade in 0.4 s, fade out 2.5 s, loudnorm -14.3 LUFS → `assets/music_mz_korus.wav`.
+- `bash mix.sh music_mz_korus.wav 18`: ducked -18 dB under the talk (music about 18 LU below the voice). Mix -13.7 LUFS.
+- Preview: `preview/sabeel_wakaf_preview_v2_maherzain.mp4` (not committed). Caption fix: "MAK AYAH, ABANG AKAK".
+
 ## Visuals
 - `build_comp.py index.html`: captions (paper strip), cutout headlines "16 NASKHAH AL-QURAN" / "10 KURSI",
   analogy chain (GUNA / BACA links, then a PAHALA ribbon that runs past the frame edge, HINGGA AKHIRAT), section labels.
