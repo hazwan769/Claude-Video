@@ -11,4 +11,10 @@
   freeze-frame polaroid end card (src 89.87 s).
 - `assets/photo_cutout.jpg`, `assets/end_freeze.jpg`: stills from the footage itself (no outside images).
 - Frame preview: `preview/contact_sheet_v1.jpg` (`sheet.py`), close-ups in `preview/frames_v1/`.
-- Next after frame approval: voice loudness to -14 LUFS (+ noise check), original calm music bed, MP4 preview render.
+
+## Audio (final render)
+- Noise: strong low-frequency room rumble; speech only ~5 dB above the floor.
+- `dfn.py`: DeepFilterNet3 (weights from Hugging Face `fal/DeepFilterNet3`, Apache-2.0, safetensors saved as `checkpoints/model_120.ckpt.best`), `atten_lim_db=24`. Floor p5 -33.6 dB -> -56.5 dB.
+- Chain: `highpass=f=90, acompressor(threshold -16 dB, ratio 2), alimiter(0.9)`, two-pass `loudnorm` to -14 LUFS, +1.2 dB -> -14.0 LUFS, peak -3.3 dBFS. Muxed into `footage_voiceclean.mp4` (video stream copied; not committed).
+- Music: `python3 music.py raw.wav 89.10`, then `equalizer=f=2200:g=-4, loudnorm I=-30` -> `assets/music_calm.wav` (original synthesized pad, not committed).
+- Render: `npx hyperframes@0.10.15 render -q delivery -o renders/syukur_4_perkara_final.mp4`.
