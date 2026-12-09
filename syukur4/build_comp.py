@@ -7,8 +7,14 @@ HERE = os.path.dirname(os.path.abspath(OUT))
 VIDEO_SRC = "footage_voiceclean.mp4" if os.path.exists(os.path.join(HERE, "footage_voiceclean.mp4")) else "footage_copy.mp4"
 
 # footage segments: (id, edit_start, src_start, src_end)
-SEGS = [("v0", 0.00, 0.95, 52.50), ("v1", 51.55, 52.95, 74.70), ("v2", 73.30, 75.60, 89.90)]
-VID_END = 87.60          # last footage frame
+# v2 fix: the "pauses" at src 52.32-53.16 and 74.56-75.25 were spoken selawat (Whisper only wrote "SAW"),
+# and the selawat after the last "SAW" runs to src ~90.35. No internal cuts now; the tail ends at src 90.60.
+SEGS = [("v0", 0.00, 0.95, 90.60)]
+VID_END = 89.65          # last footage frame
+# caption/label times below were written against the v1 cut list; map them to the uncut timeline
+def remap(t):
+    return t if t < 51.55 else (t + 0.45 if t < 73.30 else t + 1.35)
+PUNCH_IN = remap(73.30)  # src 75.60
 END_HOLD = 1.50          # freeze-frame end card
 TOTAL = VID_END + END_HOLD
 
@@ -86,6 +92,7 @@ CAPS = [
  (83.24, "kota Madinah Al-Munawwarah"),
  (85.14, "Kota cinta Nabi Muhammad SAW"),
 ]
+CAPS = [(remap(t), x) for t, x in CAPS]
 CAP_END = VID_END
 
 # ---------- scrapbook stack: nested cards (rel. to stack box)
@@ -98,12 +105,12 @@ CARDS = [  # (x, y, w, h, paper, rot, label, label_centered)
 ]
 CARD_IN = [12.21, 22.59, 38.17, 49.51]          # "Allah cipta kita" / "manusia" / "beriman" / "umat"
 OUTLINE_FOCUS = [9.91, 18.13, 32.95, 42.73]     # "Yang pertama/keduanya/ketiganya/seterusnya"
-STACK_IN, STACK_OUT = 4.83, 51.30
+STACK_IN, STACK_OUT = 4.83, 51.80   # leaves after the selawat (src 52.75), before "Okey" (src 53.16)
 TAGS = [  # alternatives named in speech, inside card-2 body: (word, t, x, y, rot)
  ("binatang", 26.61, 70, 128, -6), ("kayu-kayan", 27.65, 300, 198, 4), ("batu", 28.35, 520, 126, -3),
  ("laut", 28.75, 600, 206, 6), ("gunung", 29.07, 120, 214, 3)]
 TAGS_OUT = 30.37
-LOC_IN, LOC_OUT = 67.90, 72.80
+LOC_IN, LOC_OUT = remap(67.90), remap(72.80)
 
 def torn(w, h, seed, amp=5.0, step=16):
     r = random.Random(seed); pts = []
@@ -138,7 +145,7 @@ def g(s): A.append("      " + s)
 vids = []
 for vid, es, a, b in SEGS:
     vids.append(f'      <video id="{vid}" class="clip seg" src="{VIDEO_SRC}" playsinline data-has-audio="true" data-start="{es:.2f}" data-duration="{b-a:.2f}" data-media-start="{a:.2f}" data-track-index="0" data-layout-allow-overflow></video>')
-g('tl.fromTo("#v2", {scale: 1}, {scale: 1.06, duration: %.2f, ease: "none"}, %.2f);' % (VID_END - 73.30, 73.30))
+g('tl.fromTo("#v0", {scale: 1}, {scale: 1.06, duration: %.2f, ease: "none"}, %.2f);' % (VID_END - PUNCH_IN, PUNCH_IN))
 
 # ---- captions
 caps = []

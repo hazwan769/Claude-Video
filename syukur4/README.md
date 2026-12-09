@@ -18,3 +18,12 @@
 - Chain: `highpass=f=90, acompressor(threshold -16 dB, ratio 2), alimiter(0.9)`, two-pass `loudnorm` to -14 LUFS, +1.2 dB -> -14.0 LUFS, peak -3.3 dBFS. Muxed into `footage_voiceclean.mp4` (video stream copied; not committed).
 - Music: `python3 music.py raw.wav 89.10`, then `equalizer=f=2200:g=-4, loudnorm I=-30` -> `assets/music_calm.wav` (original synthesized pad, not committed).
 - Render: `npx hyperframes@0.10.15 render -q delivery -o renders/syukur_4_perkara_final.mp4`.
+
+## v2: selawat restored, music audible
+- The v1 "pause" cuts (src 52.50–52.95, 74.70–75.60) and tail cut (89.90) removed spoken selawat: Whisper wrote only "SAW"
+  and left the rest as a word gap. Energy check (50 ms RMS on the denoised voice) shows speech in those gaps (-26 to -37 dB vs floor -55 dB),
+  and the last selawat runs to src ~90.35.
+- Now one continuous segment, src 0.95–90.60 (89.65 s) + 1.5 s end card = 91.15 s. End freeze: src 90.57 (smile after the selawat).
+- Music was -30 LUFS (~25 dB under the voice, inaudible on phones). Now: music normalized to -19 LUFS, then
+  `sidechaincompress(threshold 0.08, ratio 2.5, attack 60, release 800)` keyed by the voice: ~13 dB under the voice while he speaks, ~4 dB up in gaps.
+- Rule for next edits: never cut a Whisper word gap without checking the audio energy there.
