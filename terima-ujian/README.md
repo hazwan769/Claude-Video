@@ -9,3 +9,11 @@
 - `transcript_asal.json`: Whisper large-v3 (faster-whisper) on the original audio.
 - `music_hijaz.py`: original synthesized instrumental, maqam Hijaz on D (drone, ney-like lead, oud-like plucks, reverb).
 - Contact sheet: `../preview/terima_ujian_contact_sheet_v1.jpg` (`sheet.py`).
+
+## Audio (preview v1)
+- `dfn.py`: DeepFilterNet3 (Hugging Face `fal/DeepFilterNet3`, Apache-2.0; safetensors converted to `checkpoints/model_120.ckpt.best`), with a shim for newer torchaudio.
+  - Tested 24 / 18 / 12 dB attenuation against Whisper. 24 dB and 18 dB changed words ("musim" to "muslim", "kunci ni" to "kongsi ini"). 12 dB only showed "ni"/"ini" variants, so 12 dB is used.
+  - Noise floor (p5): -30.0 dB to -40.9 dB.
+- Voice chain: highpass 90 Hz, compressor (-16 dB, 2:1), limiter, two-pass loudnorm. Result -14.6 LUFS, -1.5 dBTP, muxed into `footage_voiceclean.mp4` (video copied).
+- Music: `python3 music_hijaz.py raw.wav 71.7`, then EQ -4 dB at 2.2 kHz and loudnorm to -30 LUFS, giving `assets/music.wav` (-29.7 LUFS).
+- Build: `python3 build_comp.py index.html transcript_asal.json footage_voiceclean.mp4`, render: `npx hyperframes@0.10.15 render . --sdr -o renders/terima_ujian_preview_v1.mp4`.
