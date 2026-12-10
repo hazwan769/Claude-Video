@@ -5,6 +5,6 @@
 node_modules/
 preview/work-*/
 preview/.*.hf-transaction-*/
-renders/work-*/
-renders/.*.hf-transaction-*/
+**/renders/work-*/
+**/renders/.*.hf-transaction-*/
 *.m4a
