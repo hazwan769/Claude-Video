@@ -1,7 +1,7 @@
 # Labelled contact sheet from `hyperframes snapshot` frames. usage: python3 sheet.py FRAMES_DIR OUT.jpg
 import subprocess, glob, re, sys
 frames_dir, out = sys.argv[1], sys.argv[2]
-SEGS = [(0.00, 22.30), (22.76, 29.08), (29.72, 32.12), (33.52, 74.20)]
+SEGS = [(0.00, 74.20)]
 def src(t):
     acc = 0.0
     for a, b in SEGS:

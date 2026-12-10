@@ -1,5 +1,5 @@
 # Original calm Arabic-style instrumental, synthesized here (no samples):
-# maqam Hijaz on D (D Eb F# G A Bb C), a soft drone, a breathy ney-like lead with slow vibrato,
+# maqam Hijaz on D (D Eb F# G A Bb C), a soft drone (D3/A3, so phone speakers play it), a breathy ney-like lead with slow vibrato,
 # sparse oud-like plucks (Karplus-Strong) and a long reverb.  usage: python3 music_hijaz.py out.wav DURATION
 import numpy as np, wave, sys
 SR = 48000; OUT = sys.argv[1]; DUR = float(sys.argv[2])
@@ -13,14 +13,14 @@ def lp(x, fc):
 out = np.zeros((2, N))
 # --- drone: D2 + A2 + D3, slowly breathing
 dr = np.zeros(N)
-for m, a in ((38, 0.20), (45, 0.11), (50, 0.08)):
+for m, a in ((50, 0.16), (57, 0.09), (62, 0.05)):  # D3/A3/D4: audible on phone speakers
     f = hz(m)
     for det in (-0.0012, 0.0012):
         ph = 2 * np.pi * f * (1 + det) * t
         dr += a * (np.sin(ph) + 0.30 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph) + 0.05 * np.sin(4 * ph))
 dr *= 0.75 + 0.25 * np.sin(2 * np.pi * t / 9.0 - 1.2)
-dr = lp(dr, 900)
-out += 0.5 * dr
+dr = lp(dr, 1400)
+out += 0.42 * dr
 
 # --- ney-like lead: phrases in Hijaz (midi, seconds); 0 = rest
 D4, Eb4, Fs4, G4, A4, Bb4, C5, D5, C4 = 62, 63, 66, 67, 69, 70, 72, 74, 60
@@ -51,7 +51,7 @@ while pos < DUR - 6:
         pos += d
     k += 1
 noise = lp(rng.standard_normal(N), 2600) - lp(rng.standard_normal(N), 500) * 0.0
-lead = lp(lead, 3200) * 0.16 + 0.012 * noise * breath
+lead = lp(lead, 3600) * 0.20 + 0.012 * noise * breath
 fade_in = np.clip((t - 3.0) / 4.0, 0, 1)
 out[0] += lead * fade_in * 0.9; out[1] += lead * fade_in * 1.0
 
@@ -64,7 +64,7 @@ def ks(f, dur, bright=0.5):
         y[i] = 0.996 * 0.5 * (y[i - p] + y[i - p + 1]) if i - p + 1 < n else 0
     return y * np.exp(-np.arange(n) / SR / 1.6)
 plk = np.zeros(N)
-pat = [(50, 0.0), (45, 0.45), (50, 0.9), (57, 2.6), (55, 3.4)]
+pat = [(62, 0.0), (57, 0.45), (62, 0.9), (69, 2.6), (67, 3.4)]
 for j, s0 in enumerate(starts):
     for m, off in (pat if j % 2 == 0 else pat[:3]):
         s = int((s0 + off) * SR)

@@ -24,3 +24,11 @@
 - Checks: voice and music gains are 0.98 and 0.99 against the stems, sync lag is 0 ms. Whisper on the render (`transcript_edit.json`) has every word, and "dengan Allah" before C3 is kept.
 - Open question at source 27.66–29.74: Whisper on that part alone hears "nak dapat sikit jawapan, hint-hint jawapan tu".
   That would make "hin-hin" a meaningful "hint-hint" rather than a stumble, and the caption "skema jawapan" possibly "sikit jawapan". The user is checking by ear.
+
+## v2 (user feedback on v1)
+- "Too many pause cuts, restore all speech": C1–C3 are reverted. The edit is one segment, source 0.00–74.20 (only the tail after the salam is trimmed). No punch-in.
+- Captions: "hin-hin" is "hint-hint" and "skema jawapan" is correct (confirmed by the user). The "skema" at 32.20 is restored.
+- "Music not audible": the drone and oud are raised one octave (D3/A3 instead of D2/A2, so phone speakers play them), and the lead is louder.
+  Music is now -22.6 LUFS (v1: -29.7).
+- "Voice feels far": new chain on DeepFilterNet 12 dB output: highpass 70 Hz, low shelf +3 dB at 200 Hz, +3 dB at 3.5 kHz, compressor (-22 dB, 3:1, 5/120 ms),
+  limiter, loudnorm to -17 LUFS mono, which is -14.0 LUFS on stereo playback (pan c0 to both channels). Band share vs v1: 80–250 Hz +1.3 dB, 3–6 kHz +2.0 dB.

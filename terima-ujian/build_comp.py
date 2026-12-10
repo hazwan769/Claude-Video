@@ -6,7 +6,8 @@ TX = sys.argv[2] if len(sys.argv) > 2 else "transcript_asal.json"
 VIDEO = sys.argv[3] if len(sys.argv) > 3 else "footage_copy.mp4"
 
 # footage segments (source in/out) and punch-in scale; cuts C1..C3 + tail trim C4
-SEGS = [(0.00, 22.30, 1.00), (22.76, 29.08, 1.08), (29.72, 32.12, 1.00), (33.52, 74.20, 1.08)]
+# v2: no pause cuts (all speech kept); only the tail after the salam is trimmed. No punch-in needed.
+SEGS = [(0.00, 74.20, 1.00)]
 def e(t):
     """source time -> edit time (a time inside a removed gap snaps to the next segment start)"""
     acc = 0.0
@@ -20,7 +21,7 @@ TOTAL = round(sum(b - a for a, b, _ in SEGS), 2)
 # ---------- captions ----------
 words = [w for s in json.load(open(TX)) for w in s["words"]]
 words = [w for w in words if any(a <= w["s"] < b for a, b, _ in SEGS)]
-FIX = {"kubak": "Quba'"}
+FIX = {"kubak": "Quba'", "hin-hin": "hint-hint"}
 toks = []
 for w in words:
     t = w["w"].strip()
@@ -29,14 +30,16 @@ for w in words:
     if t.lower().startswith("uji") and toks and toks[-1]["t"].lower() == "di":
         toks[-1]["t"] = "di" + t; toks[-1]["end"] = w["e"]; continue
     toks.append({"t": t, "s": w["s"], "end": w["e"]})
-HL = {"quba'", "ujian", "kembali", "skema", "jawapan", "pembuat", "soalan", "cikgu", "dekat", "dekatlah",
+for x in toks:
+    if FIX.get(x["t"].lower().strip(",.?")): x["t"] = FIX[x["t"].lower().strip(",.?")] + ("," if x["t"].endswith(",") else "")
+HL = {"hint-hint", "quba'", "ujian", "kembali", "skema", "jawapan", "pembuat", "soalan", "cikgu", "dekat", "dekatlah",
       "sebar", "umumkan", "dua", "kemungkinan", "sedih", "gembira", "percayai", "menenangkan", "tiga", "hidup", "nasihat"}
 # caption phrases, in order (verbatim words; matched against the transcript tokens)
 PHRASES = """Assalamualaikum, | hari ni saya | berada di Quba' | dan Alhamdulillah | semua ramai orang | sebab ni umrah | musim sejuk | ok, | hari ni saya |
 nak kongsikan bahawa | panduan ulama | orang-orang soleh | apabila menerima ujian | daripada Allah | yang pertama | kembali pada Allah, | sebab apa? |
 ingat kata kunci ni, | skema jawapan | daripada pembuat soalan, | di sekolah kita diuji, | di sekolah | di universiti kita diuji, | jadi | ujian kita, |
-exam kita | skema jawapan | daripada cikgu, | betul? | so semakin kita | nak dapat | skema jawapan, | jawapan tu, | mesti kena dekat | dengan cikgu |
-dengan Allah, | ujian hidup kita, | skema jawapan | yang ada dengan Allah, | maka nak dapat | jawapan hidup kita, | ujian kita ni, | jawapan ni |
+exam kita | skema jawapan | daripada cikgu, | betul? | so semakin kita | nak dapat | skema jawapan, | hint-hint | jawapan tu, | mesti kena dekat | dengan cikgu |
+dengan Allah, | skema | ujian hidup kita, | skema jawapan | yang ada dengan Allah, | maka nak dapat | jawapan hidup kita, | ujian kita ni, | jawapan ni |
 hanya pada Allah, | dekatlah dengan Allah, | yang kedua | jangan kita | sebar umumkan | aku diuji, | aku tak cukup duit | semua ni | sebab apa? |
 apabila kita diuji | dan kita | sebar umumkan, | kita beritahu | orang lain | ada dua kemungkinan | yang pertama, | sahabat kita sedih |
 sebab tak boleh | nak bantu, | yang kedua | musuh kita gembira, | dan yang ketiga | ialah, | kalau kita ada | orang yang kita | boleh percayai |
