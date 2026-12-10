@@ -44,4 +44,5 @@
 
 ## Final for TikTok
 - Safe zones: the captions moved from y 1430 to y 1215–1415, inset 70 px left and 150 px right, which keeps them clear of the bottom UI (about 420 px) and the right-side button column. All scrapbook graphics moved 40 px down, away from the top tab bar. Checked with a zone overlay on 8 frames.
-- Render: `npx hyperframes@0.10.15 render . --sdr -q delivery`. The audio is then replaced with the v4 mix (voice + violin at -26.8 LUFS, limiter -1.5 dBTP), giving `renders/terima_ujian_tiktok_final.mp4` (1080x1920, 30 fps, H.264, AAC).
+- Render: `npx hyperframes@0.10.15 render . --sdr -q delivery`. The audio is then replaced with the v4 mix (voice + violin at -26.8 LUFS, limiter -1.5 dBTP), giving `renders/terima_ujian_tiktok_master.mp4` (20 Mbps, 185 MB).
+- Upload file `renders/terima_ujian_tiktok_final.mp4`: x264 High@4.1, CRF 18, max 14 Mbps, bt709, 30 fps, GOP 60, AAC. 11.3 Mbps, 105 MB, 74.2 s, -13.9 LUFS, -1.4 dBTP.
