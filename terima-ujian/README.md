@@ -33,3 +33,10 @@
 - "Voice feels far": new chain on DeepFilterNet 12 dB output: highpass 70 Hz, low shelf +3 dB at 200 Hz, +3 dB at 3.5 kHz, compressor (-22 dB, 3:1, 5/120 ms),
   limiter, loudnorm to -17 LUFS mono, which is -14.0 LUFS on stereo playback (pan c0 to both channels). Band share vs v1: 80–250 Hz +1.3 dB, 3–6 kHz +2.0 dB.
 - v2 render: 74.20 s, -13.6 LUFS / -1.6 dBTP, gains voice 1.00 and music 1.00 vs stems, sync 0 ms. Whisper on the render (`transcript_edit.json`) hears "skema jawapan, hint-hint, jawapan itu". Differences from the original transcript are only ni/ini variants, "Kubak"/"Kumbak" and "umrah"/"murah".
+
+## v3: violin music (user choice, replacing the Hijaz track)
+- The user asked for a specific commercial track from Spotify. It cannot be downloaded (DRM, copyright), so an original violin piece was composed instead (not an imitation of that song).
+- `music_violin.py`: maqam Kurd on D. Solo violin (additive bowed tone 1/k^1.2, legato glides, delayed 5.7 Hz vibrato, body resonances at 285/470/2900 Hz, bow noise) over a Kurd string pad (Dm, Eb, Dm, Cm, Bb, Gm, Eb, Dm) and a 3.4 s reverb. The last phrase ends on a held D at about 65.4 s and fades.
+- `python3 music_violin.py raw.wav 74.2`, then EQ -3 dB at 2.2 kHz and loudnorm to -23 LUFS, giving `assets/music.wav` (-22.8 LUFS).
+- v3 = v2 video (stream copy) with voice and music summed 1:1 (same as the HyperFrames mix), limiter at -1.5 dBTP. Result -13.6 LUFS, -1.5 dBTP, 74.2 s.
+- Voice-only version for adding music in-app: `renders/terima_ujian_v2_tanpa_muzik.mp4` (-14.0 LUFS).
