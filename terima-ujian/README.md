@@ -17,3 +17,10 @@
 - Voice chain: highpass 90 Hz, compressor (-16 dB, 2:1), limiter, two-pass loudnorm. Result -14.6 LUFS, -1.5 dBTP, muxed into `footage_voiceclean.mp4` (video copied).
 - Music: `python3 music_hijaz.py raw.wav 71.7`, then EQ -4 dB at 2.2 kHz and loudnorm to -30 LUFS, giving `assets/music.wav` (-29.7 LUFS).
 - Build: `python3 build_comp.py index.html transcript_asal.json footage_voiceclean.mp4`, render: `npx hyperframes@0.10.15 render . --sdr -o renders/terima_ujian_preview_v1.mp4`.
+
+## Preview v1 render
+- `renders/terima_ujian_preview_v1_raw.mp4`: HyperFrames output. Its stereo loudness was -11.6 LUFS, because the mono voice measured -14.6 LUFS and the same signal on both channels adds 3 dB.
+- `renders/terima_ujian_preview_v1.mp4`: the same video (stream copy) with the audio lowered 2.5 dB, giving -14.1 LUFS and -3.6 dBTP. `_lite` is a CRF 23 copy for viewing.
+- Checks: voice and music gains are 0.98 and 0.99 against the stems, sync lag is 0 ms. Whisper on the render (`transcript_edit.json`) has every word, and "dengan Allah" before C3 is kept.
+- Open question at source 27.66–29.74: Whisper on that part alone hears "nak dapat sikit jawapan, hint-hint jawapan tu".
+  That would make "hin-hin" a meaningful "hint-hint" rather than a stumble, and the caption "skema jawapan" possibly "sikit jawapan". The user is checking by ear.
