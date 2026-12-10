@@ -32,3 +32,4 @@
   Music is now -22.6 LUFS (v1: -29.7).
 - "Voice feels far": new chain on DeepFilterNet 12 dB output: highpass 70 Hz, low shelf +3 dB at 200 Hz, +3 dB at 3.5 kHz, compressor (-22 dB, 3:1, 5/120 ms),
   limiter, loudnorm to -17 LUFS mono, which is -14.0 LUFS on stereo playback (pan c0 to both channels). Band share vs v1: 80–250 Hz +1.3 dB, 3–6 kHz +2.0 dB.
+- v2 render: 74.20 s, -13.6 LUFS / -1.6 dBTP, gains voice 1.00 and music 1.00 vs stems, sync 0 ms. Whisper on the render (`transcript_edit.json`) hears "skema jawapan, hint-hint, jawapan itu". Differences from the original transcript are only ni/ini variants, "Kubak"/"Kumbak" and "umrah"/"murah".
