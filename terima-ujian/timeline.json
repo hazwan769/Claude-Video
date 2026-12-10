@@ -1,0 +1,225 @@
+{
+ "total": 73.7,
+ "segments": [
+  {
+   "edit_start": 0.0,
+   "src_start": 0.0,
+   "dur": 12.0,
+   "scale": 1.0
+  },
+  {
+   "edit_start": 12.0,
+   "src_start": 12.0,
+   "dur": 10.6,
+   "scale": 1.12
+  },
+  {
+   "edit_start": 22.6,
+   "src_start": 23.06,
+   "dur": 10.3,
+   "scale": 1.0
+  },
+  {
+   "edit_start": 32.9,
+   "src_start": 33.6,
+   "dur": 7.45,
+   "scale": 1.12
+  },
+  {
+   "edit_start": 40.35,
+   "src_start": 41.05,
+   "dur": 15.56,
+   "scale": 1.0
+  },
+  {
+   "edit_start": 55.91,
+   "src_start": 56.61,
+   "dur": 10.86,
+   "scale": 1.12
+  },
+  {
+   "edit_start": 66.77,
+   "src_start": 67.47,
+   "dur": 6.93,
+   "scale": 1.0
+  }
+ ],
+ "captions": [
+  {
+   "edit_start": 0.0,
+   "src_start": 0.0
+  },
+  {
+   "edit_start": 1.08,
+   "src_start": 1.14
+  },
+  {
+   "edit_start": 2.34,
+   "src_start": 2.4
+  },
+  {
+   "edit_start": 3.9,
+   "src_start": 3.9
+  },
+  {
+   "edit_start": 6.37,
+   "src_start": 6.4
+  },
+  {
+   "edit_start": 7.88,
+   "src_start": 7.92
+  },
+  {
+   "edit_start": 9.46,
+   "src_start": 9.36
+  },
+  {
+   "edit_start": 10.22,
+   "src_start": 10.22
+  },
+  {
+   "edit_start": 12.14,
+   "src_start": 12.24
+  },
+  {
+   "edit_start": 13.58,
+   "src_start": 13.64
+  },
+  {
+   "edit_start": 15.71,
+   "src_start": 15.38
+  },
+  {
+   "edit_start": 17.51,
+   "src_start": 17.6
+  },
+  {
+   "edit_start": 19.06,
+   "src_start": 18.94
+  },
+  {
+   "edit_start": 21.68,
+   "src_start": 21.76
+  },
+  {
+   "edit_start": 22.7,
+   "src_start": 22.86
+  },
+  {
+   "edit_start": 23.88,
+   "src_start": 24.32
+  },
+  {
+   "edit_start": 25.45,
+   "src_start": 26.0
+  },
+  {
+   "edit_start": 27.21,
+   "src_start": 27.66
+  },
+  {
+   "edit_start": 29.69,
+   "src_start": 30.2
+  },
+  {
+   "edit_start": 31.06,
+   "src_start": 31.62
+  },
+  {
+   "edit_start": 33.0,
+   "src_start": 33.58
+  },
+  {
+   "edit_start": 34.65,
+   "src_start": 35.36
+  },
+  {
+   "edit_start": 35.34,
+   "src_start": 36.14
+  },
+  {
+   "edit_start": 37.36,
+   "src_start": 38.16
+  },
+  {
+   "edit_start": 38.67,
+   "src_start": 39.48
+  },
+  {
+   "edit_start": 39.29,
+   "src_start": 40.04
+  },
+  {
+   "edit_start": 40.19,
+   "src_start": 40.96
+  },
+  {
+   "edit_start": 41.79,
+   "src_start": 42.52
+  },
+  {
+   "edit_start": 42.76,
+   "src_start": 43.42
+  },
+  {
+   "edit_start": 44.9,
+   "src_start": 45.6
+  },
+  {
+   "edit_start": 47.03,
+   "src_start": 47.72
+  },
+  {
+   "edit_start": 48.21,
+   "src_start": 48.98
+  },
+  {
+   "edit_start": 49.11,
+   "src_start": 49.9
+  },
+  {
+   "edit_start": 50.81,
+   "src_start": 51.54
+  },
+  {
+   "edit_start": 52.52,
+   "src_start": 53.32
+  },
+  {
+   "edit_start": 53.7,
+   "src_start": 54.5
+  },
+  {
+   "edit_start": 55.56,
+   "src_start": 56.36
+  },
+  {
+   "edit_start": 57.44,
+   "src_start": 58.14
+  },
+  {
+   "edit_start": 60.72,
+   "src_start": 61.42
+  },
+  {
+   "edit_start": 62.7,
+   "src_start": 63.38
+  },
+  {
+   "edit_start": 63.99,
+   "src_start": 64.76
+  },
+  {
+   "edit_start": 66.59,
+   "src_start": 67.26
+  },
+  {
+   "edit_start": 68.82,
+   "src_start": 69.56
+  },
+  {
+   "edit_start": 71.38,
+   "src_start": 72.12
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+/* Terima Ujian: Toy & material 3D look (soft studio light, clay/candy surfaces, shallow depth of field) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Baloo 2", sans-serif; }
+.seg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- captions ---------- */
+.cap { position: absolute; left: 40px; right: 40px; top: 1420px; height: 300px; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.cap-in { text-align: center; font-weight: 800; font-size: 78px; line-height: 1.0; color: #fff; letter-spacing: 0.5px;
+  -webkit-text-stroke: 12px #2B2140; paint-order: stroke fill;
+  text-shadow: 0 7px 0 #2B2140, 0 14px 22px rgba(0, 0, 0, 0.45); }
+.ln { display: block; white-space: nowrap; }
+.hl { color: #FFD95A; display: inline-block; }
+
+/* ---------- location tag (V1) ---------- */
+#tag { position: absolute; top: 200px; left: 0; right: 0; display: flex; justify-content: center; z-index: 9; }
+.tagpill { display: flex; align-items: center; gap: 18px; padding: 14px 40px 14px 26px; border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #FFFFFF 0%, #FFF4EA 55%, #F1DCCB 100%);
+  box-shadow: inset 0 -8px 14px rgba(160, 110, 80, 0.18), inset 0 6px 10px rgba(255, 255, 255, 0.9), 0 18px 30px rgba(40, 25, 15, 0.35);
+  font-weight: 800; font-size: 56px; color: #3A2D5C; }
+.pin { width: 62px; height: 78px; filter: drop-shadow(0 8px 6px rgba(120, 40, 30, 0.35)); }
+.svgfill { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ---------- stage (soft studio card over blurred footage = shallow depth of field) ---------- */
+.stage { position: absolute; left: 50px; top: 140px; width: 980px; height: 660px; border-radius: 56px; overflow: hidden; z-index: 8;
+  background: linear-gradient(180deg, rgba(255, 251, 246, 0.80) 0%, rgba(255, 241, 230, 0.86) 62%, rgba(255, 226, 205, 0.92) 100%);
+  backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: 0 34px 70px rgba(20, 12, 30, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -10px 30px rgba(200, 140, 100, 0.18); }
+.floor { position: absolute; left: -40px; right: -40px; bottom: -120px; height: 300px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.75), rgba(255, 222, 198, 0.0) 70%); }
+.stage > div, #sc2 > div, #sc4 > div, #sc5 > div, #sc6 > div { position: absolute; }
+#sc2, #sc4, #sc5, #sc6 { left: 0; top: 0; width: 980px; height: 660px; }
+
+/* clay surface recipe: base --c, highlight --hl, shade --sh */
+.coin, .pawn .body, .pawn .head, .pawn .arm {
+  background: radial-gradient(circle at 32% 26%, var(--hl) 0%, var(--c) 46%, var(--sh) 100%); }
+
+.coin { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; line-height: 1;
+  box-shadow: inset -12px -16px 26px rgba(0, 0, 0, 0.16), inset 10px 12px 20px rgba(255, 255, 255, 0.55), 0 22px 30px rgba(60, 35, 20, 0.30); }
+.coin span { transform: translateY(6%); text-shadow: 0 5px 0 rgba(0, 0, 0, 0.16), 0 -2px 0 rgba(255, 255, 255, 0.35); }
+.biglab { left: 0; width: 980px; top: 395px; text-align: center; font-weight: 800; font-size: 64px; line-height: 1.02; color: #3A2D5C; }
+.pill { background: radial-gradient(circle at 30% 20%, #FFFFFF, #FFF6EE 60%, #F3E2D3); border-radius: 40px; padding: 8px 30px 4px;
+  font-weight: 800; color: #3A2D5C; white-space: nowrap;
+  box-shadow: inset 0 -6px 10px rgba(160, 110, 80, 0.15), 0 10px 18px rgba(60, 35, 20, 0.18); }
+.hdr { left: 150px; top: 38px; font-size: 44px; }
+.tag { font-size: 34px; padding: 4px 24px 0; }
+
+/* ---------- pawns (toy figures) ---------- */
+.pawn { width: 110px; height: 196px; transform-origin: 50% 100%; }
+.pawn > div, .pawn .head > div { position: absolute; }
+.pawn .body { left: 0; bottom: 0; width: 110px; height: 124px; border-radius: 55px 55px 30px 30px / 74px 74px 26px 26px; transform-origin: 50% 100%;
+  box-shadow: inset -9px -12px 18px rgba(0, 0, 0, 0.13), inset 6px 8px 12px rgba(255, 255, 255, 0.35); }
+.pawn .head { left: 17px; top: 0; width: 76px; height: 76px; border-radius: 50%; transform-origin: 50% 90%;
+  box-shadow: inset -7px -9px 14px rgba(0, 0, 0, 0.12), inset 5px 6px 10px rgba(255, 255, 255, 0.45), 0 8px 10px rgba(60, 35, 20, 0.15); }
+.pawn .pshadow { left: -14px; bottom: -16px; width: 138px; height: 32px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(70, 40, 25, 0.38) 0%, rgba(70, 40, 25, 0) 70%); }
+.pawn .arm { width: 26px; height: 64px; border-radius: 13px; top: 96px; transform-origin: 50% 8%;
+  box-shadow: inset -4px -5px 8px rgba(0, 0, 0, 0.12); }
+.pawn .al { left: -8px; transform: rotate(14deg); }
+.pawn .ar { right: -8px; transform: rotate(-14deg); }
+.eye { width: 9px; height: 12px; border-radius: 50%; background: #2B2140; top: 31px; }
+.el { left: 24px; } .er { left: 43px; }
+.cheek { width: 14px; height: 8px; border-radius: 50%; background: rgba(255, 110, 130, 0.45); top: 46px; }
+.ckl { left: 12px; } .ckr { left: 50px; }
+.mouth { left: 27px; width: 22px; }
+.smile { top: 47px; height: 11px; border: 4px solid #2B2140; border-top: none; border-radius: 0 0 14px 14px; }
+.sad { top: 52px; height: 10px; border: 4px solid #2B2140; border-bottom: none; border-radius: 14px 14px 0 0; }
+.grin { left: 23px; width: 30px; top: 45px; height: 17px; background: #2B2140; border-radius: 2px 2px 16px 16px; }
+.blur { filter: blur(1.6px); }
+.chestheart { left: 40px; top: 44px; width: 30px; height: 30px; background: #FF7A93; transform: rotate(45deg); border-radius: 6px 0 6px 6px;
+  box-shadow: inset -3px -3px 5px rgba(0, 0, 0, 0.15); }
+.chestheart::before, .chestheart::after { content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #FF7A93; }
+.chestheart::before { left: -15px; top: 0; } .chestheart::after { left: 0; top: -15px; }
+
+/* ---------- tip 1 props ---------- */
+.paper { left: 70px; top: 232px; width: 220px; height: 285px; border-radius: 22px; padding: 20px;
+  background: radial-gradient(circle at 30% 18%, #FFFFFF, #FBF8F4 60%, #E9E2D9);
+  box-shadow: inset -6px -8px 14px rgba(120, 90, 60, 0.12), 0 22px 28px rgba(60, 35, 20, 0.28); transform: rotate(-6deg); }
+.phead { position: relative; height: 54px; border-radius: 14px; background: linear-gradient(180deg, #9ADFC3, #6CC7A3); perspective: 400px;
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.1); }
+.phead span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 30px; color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
+.pline { height: 14px; border-radius: 7px; background: #E3DBEF; margin-top: 18px; width: 100%; }
+.pline.s { width: 70%; }
+.pans { margin-top: 20px; height: 70px; border: 5px dashed #C9BEDD; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 50px; color: #B3A6CC; }
+.desk { left: 610px; top: 452px; width: 330px; height: 150px; }
+.desk > div { position: absolute; }
+.dtop { left: 0; top: 0; width: 330px; height: 44px; border-radius: 22px; background: radial-gradient(circle at 30% 20%, #FFE1BE, #F2B67E 60%, #D9915A);
+  box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.1); z-index: 2; }
+.dfront { left: 14px; top: 26px; width: 302px; height: 124px; border-radius: 0 0 26px 26px; background: linear-gradient(180deg, #E59E62, #C9804A);
+  box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.15); }
+.dshadow { left: -20px; top: 128px; width: 370px; height: 40px; border-radius: 50%; background: radial-gradient(ellipse, rgba(70, 40, 25, 0.35), rgba(70, 40, 25, 0) 70%); }
+#teacher { z-index: 0; }
+#desk { z-index: 1; }
+.folder { left: 640px; top: 345px; width: 180px; height: 125px; z-index: 3; perspective: 600px; }
+.folder > div { position: absolute; }
+.ftab { left: 12px; top: -18px; width: 70px; height: 30px; border-radius: 12px 12px 0 0; background: #E9B435; }
+.check { left: 30px; top: 0; width: 120px; height: 110px; border-radius: 14px; background: #fff; color: #3FBF86; font-size: 84px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 14px rgba(60, 35, 20, 0.2); }
+.flid { left: 0; top: 0; width: 180px; height: 125px; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(circle at 30% 20%, #FFF2C2, #FFD45C 55%, #E0A520);
+  box-shadow: inset -8px -10px 16px rgba(0, 0, 0, 0.12), inset 6px 6px 10px rgba(255, 255, 255, 0.5), 0 14px 22px rgba(60, 35, 20, 0.28);
+  font-weight: 800; font-size: 30px; line-height: 1.0; color: #6A4A10; }
+.glow { width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 150, 0.95) 0%, rgba(255, 236, 150, 0) 65%); z-index: 0; }
+
+/* ---------- tip 2 / 3 props ---------- */
+.bubble { left: 70px; top: 170px; width: 400px; height: 200px; filter: drop-shadow(0 16px 18px rgba(60, 35, 20, 0.25)); z-index: 4; }
+.bubble.sm { left: 110px; top: 250px; width: 200px; height: 100px; }
+.btxt { position: absolute; left: 0; top: 0; width: 100%; height: 79%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 38px; line-height: 1.05; color: #3A2D5C; }
+.btxt > div { position: absolute; }
+#bt1 { top: 34px; } #bt2 { top: 80px; }
+.bdots { font-size: 48px; color: #8C7FB0; letter-spacing: 4px; }
+.bubble.sm .bdots { position: static; font-size: 40px; }
+.mini { left: 235px; top: 230px; width: 54px; height: 42px; border-radius: 20px; z-index: 5;
+  background: radial-gradient(circle at 30% 25%, #FFFFFF, #EEE8F7 60%, #CFC6E2); box-shadow: 0 8px 10px rgba(60, 35, 20, 0.2); }
+.tear { left: 268px; top: 414px; width: 18px; height: 26px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; z-index: 6;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #8EC8FF 60%, #4F8FD6); }
+.spark { width: 46px; height: 46px; z-index: 6;
+  background: radial-gradient(circle, #FFF6CF 0%, #FFD45C 40%, rgba(255, 212, 92, 0) 70%);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.heart { left: 112px; top: 170px; width: 176px; height: 158px; z-index: 4; filter: drop-shadow(0 16px 16px rgba(150, 40, 60, 0.3)); }
+.heart svg { transform-origin: 50% 70%; }
+#hglow { width: 210px; height: 210px; background: radial-gradient(circle, rgba(255, 200, 210, 0.95) 0%, rgba(255, 200, 210, 0) 65%); }
+.advice { left: 660px; top: 300px; width: 92px; height: 74px; border-radius: 24px; padding: 16px 16px; z-index: 5;
+  background: radial-gradient(circle at 30% 25%, #E9FFF5, #9EE6C9 55%, #5CC79E); box-shadow: 0 10px 14px rgba(40, 90, 60, 0.25); }
+.advice > div { position: relative !important; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.9); margin-bottom: 7px; }
+.advice > div:nth-child(2) { width: 70%; }
+.rlab { top: 352px; width: 300px; text-align: center; font-weight: 800; font-size: 40px; line-height: 1.02; color: #3A2D5C; }
