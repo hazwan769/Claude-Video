@@ -41,3 +41,7 @@
 - v4: music lowered 4 dB at the user's request (loudnorm -27 LUFS, -26.8 measured), mixed the same way. Result -13.9 LUFS, -1.4 dBTP.
 - v3 = v2 video (stream copy) with voice and music summed 1:1 (same as the HyperFrames mix), limiter at -1.5 dBTP. Result -13.6 LUFS, -1.5 dBTP, 74.2 s.
 - Voice-only version for adding music in-app: `renders/terima_ujian_v2_tanpa_muzik.mp4` (-14.0 LUFS).
+
+## Final for TikTok
+- Safe zones: the captions moved from y 1430 to y 1215–1415, inset 70 px left and 150 px right, which keeps them clear of the bottom UI (about 420 px) and the right-side button column. All scrapbook graphics moved 40 px down, away from the top tab bar. Checked with a zone overlay on 8 frames.
+- Render: `npx hyperframes@0.10.15 render . --sdr -q delivery`. The audio is then replaced with the v4 mix (voice + violin at -26.8 LUFS, limiter -1.5 dBTP), giving `renders/terima_ujian_tiktok_final.mp4` (1080x1920, 30 fps, H.264, AAC).

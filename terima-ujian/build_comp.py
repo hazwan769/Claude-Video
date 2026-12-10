@@ -1,5 +1,7 @@
 # Generates index.html for the "Terima Ujian" edit (Scrapbook Documentary).
 # All TL times below are EDIT times; src() converts source (original .mov) times.
+# TikTok safe zones: captions sit at y 1215-1415 (clear of the bottom UI) and leave the right-side button column;
+# all scrapbook graphics are shifted 40 px down, away from the top tab bar.
 import sys, json, html, random
 OUT = sys.argv[1]
 TX = sys.argv[2] if len(sys.argv) > 2 else "transcript_asal.json"
@@ -282,7 +284,7 @@ page = f'''<!doctype html>
                      box-shadow: 0 6px 10px rgba(0,0,0,0.35);
                      background-image: repeating-linear-gradient(0deg, transparent 0 12px, rgba(43,38,34,0.55) 12px 15px, transparent 15px 22px); background-size: 80% 100%; background-repeat: no-repeat; background-position: center; }}
       #copies {{ position: absolute; inset: 0; z-index: 4; }}
-      .cap {{ position: absolute; left: 40px; right: 40px; top: 1430px; height: 200px; display: flex; align-items: center; justify-content: center; z-index: 8; }}
+      .cap {{ position: absolute; left: 70px; right: 150px; top: 1215px; height: 200px; display: flex; align-items: center; justify-content: center; z-index: 8; }}
       .cap-in {{ text-align: center; font-weight: 900; font-size: 70px; line-height: 1.1; color: #fff; letter-spacing: 0.5px;
                  -webkit-text-stroke: 10px #1d1813; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.5); }}
       .cap .hl {{ color: #ffd75e; }}
@@ -292,7 +294,7 @@ page = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.2f}" data-width="1080" data-height="1920">
 {chr(10).join(f'      <video id="v{k}" class="clip seg" src="{VIDEO}" playsinline data-start="{e(a):.2f}" data-duration="{b-a:.2f}" data-media-start="{a:.2f}" data-track-index="0" data-has-audio="true" data-layout-allow-overflow style="transform: scale({sc});"></video>' for k,(a,b,sc) in enumerate(SEGS))}
       <div id="vig" class="clip" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="2"></div>
-      <div id="gfx" class="clip" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="3" data-layout-allow-overflow data-layout-allow-on-face style="position:absolute;inset:0;z-index:4">
+      <div id="gfx" class="clip" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="3" data-layout-allow-overflow data-layout-allow-on-face style="position:absolute;inset:0;z-index:4;transform:translateY(40px)">
         {loc}
         {checklist}
         {skema}
