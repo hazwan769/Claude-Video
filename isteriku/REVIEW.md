@@ -1,5 +1,13 @@
 # REVIEW — v5 (frame diluluskan; preview MP4 v5 dirender, menunggu kelulusan MP4)
 
+## v6 (permintaan pengguna: muzik romantik piano + strings lembut)
+- Visual tidak berubah (sama seperti v5 yang diluluskan). Hanya `assets/audio/soundtrack.wav` diganti.
+- `tools/music_romantic.py`: Eb major, 64 BPM; piano solo 0.1–7.6 s, strings masuk 7.6 s, penuh 15.1 s, bina 26.4 s, nafas 29.5–30.1 s, kemuncak pada "bertemu" 30.1 s, pudar 36.8–40 s. Bunyi kertas kekal pada cue yang sama.
+- Muzik ambient v5 disimpan: `assets/audio/soundtrack_v5_ambient.wav` (dan `tools/music.py`).
+- Diukur: -16.0 LUFS, LRA 4.0, true peak -1.5 dBFS, 0 sampel clipping. RMS: nafas -27.2 dBFS, kemuncak -17.7 dBFS (paling kuat).
+- check: 0 error, 0 warning, 1 info.
+- Belum: audio didengar oleh manusia; render MP4 v6 (menunggu kelulusan).
+
 ## Preview MP4 v5
 - render -o renders/isteriku_preview_v5.mp4 (kualiti "looks", setempat), 2 min 25 s. H.264 1080x1920, 30 fps, 1200 frame, 40.000 s; AAC 48 kHz stereo; decode penuh tanpa ralat.
 - 12 frame MP4 vs snapshot diluluskan (v2 untuk 0-33.5 s, v5 untuk penutup): beza 1.28-1.33/255.
