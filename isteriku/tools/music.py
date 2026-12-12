@@ -152,7 +152,8 @@ CHORDS = [
 ]
 bars = int(np.ceil(TOTAL / BAR))
 scene_start = {s["id"]: s["start"] for s in cues["scenes"]}
-PERC_IN = scene_start["s3-ubat"]           # percussion enters with the explanation
+INTRO = BAR                                # first bar: sparse piano only
+PERC_IN = 2 * BAR                          # soft percussion enters after two bars
 finale_t = [c["t"] for c in cues["cues"] if c["kind"] == "finale"][0]
 BREAK = finale_t - 0.6                     # short breath before "bertemu"
 END_FADE = TOTAL - 2.5
@@ -161,7 +162,7 @@ for b in range(bars):
     t0 = b * BAR
     ch = CHORDS[b % 4]
     # arpeggio pattern in eighths, sparse in the hook
-    pattern = [0, 2, 3, 1, 2, 3, 1, 2] if t0 >= scene_start["s2-sastera"] else [0, None, 2, None, 3, None, 1, None]
+    pattern = [0, 2, 3, 1, 2, 3, 1, 2] if t0 >= INTRO else [0, None, 2, None, 3, None, 1, None]
     for k, idx in enumerate(pattern):
         t = t0 + k * BEAT / 2
         if idx is None or t >= TOTAL - 1.0 or BREAK <= t < finale_t:
@@ -172,7 +173,7 @@ for b in range(bars):
     if t0 < TOTAL - 1.0 and not (BREAK <= t0 < finale_t):
         place(piano(ch[0] - 12, dur=3.0, vel=0.32), t0)
     # pad from scene 2
-    if t0 + BAR > scene_start["s2-sastera"]:
+    if t0 >= INTRO:
         place(pad([n + 12 for n in ch], BAR + 0.8), t0, gain=1.0)
     # percussion: scenes 3-5, stops for the break
     for k in range(8):

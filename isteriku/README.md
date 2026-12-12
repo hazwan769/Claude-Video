@@ -16,7 +16,7 @@ Motion ad 100% (text-led, tiada VO). Gaya: Scrapbook Documentary (kertas hangat,
 python3 tools/gen_paper.py
 python3 tools/build.py
 python3 tools/music.py
-ffmpeg -y -i assets/audio/soundtrack_raw.wav -af "volume=-0.95dB" -c:a pcm_s16le assets/audio/soundtrack.wav   # -16 LUFS, peak -2 dBFS
+ffmpeg -y -i assets/audio/soundtrack_raw.wav -af "volume=-2.75dB" -c:a pcm_s16le assets/audio/soundtrack.wav   # v2: -16 LUFS, peak -3.8 dBFS
 npx --yes hyperframes@0.10.36 check
 npx --yes hyperframes@0.10.36 snapshot --at 0,1.2,4.3,6,10,15,17.75,20.5,25.5,29.5,34,36.2,39.5 --no-end -o preview/v1/raw
 python3 tools/sheet.py preview/v1

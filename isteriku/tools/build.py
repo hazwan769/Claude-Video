@@ -15,7 +15,7 @@ import html
 
 W, H = 1080, 1920
 TOTAL = 40.0
-VERSION = "v1"
+VERSION = "v2"
 
 ACCENT = "#e95632"
 INK = "#22211f"
@@ -85,38 +85,27 @@ F1 = "assets/photos/foto1_selfie.jpg"   # selfie berdua (720x960)
 F2 = "assets/photos/foto2_berdua.jpg"   # berdua, luar (768x1024)
 
 SCENES = [
-    dict(id="s1-hook", label="Scene 1 · Hook", start=0.0, dur=4.0, exit=3.55,
-         photos=[dict(src=F1, x=560, y=380, w=470, h=640, rot=4, pos="50% 40%", zoom=1.0, t=0.0, seed=1, tapes=[(150, -22, -4)])],
-         notes=[dict(x=94, y=720, w=540, slips=[
-             dict(t=0.0, rot=-2, seed=21, lines=[
-                 dict(cls="kicker", text="Dalam Bahasa Melayu, aku kata:"),
-                 dict(cls="quote big", text="“Aku [u:rindu], nak jumpa.”")]),
-         ])]),
-    dict(id="s2-sastera", label="Scene 2 · Persoalan", start=4.0, dur=4.5, exit=4.05,
-         strips=[dict(x=110, y=330, w=800, rot=-2, t=0.1, seed=31,
-                      html='Dalam <span class="hl-swipe" id="s2-sastera-swipe">Sastera</span><br>Melayu, aku kata:')],
-         photos=[dict(src=F2, x=330, y=700, w=470, h=600, rot=-3, pos="58% 55%", zoom=1.0, t=0.5, seed=2, tapes=[(160, -22, 3)])]),
-    dict(id="s3-ubat", label="Scene 3 · Penerangan", start=8.5, dur=9.5, exit=9.05,
-         photos=[dict(src=F1, x=590, y=560, w=430, h=560, rot=5, pos="48% 30%", zoom=1.3, t=0.1, seed=3, tapes=[(140, -22, -5)])],
+    dict(id="s3-ubat", label="Scene 1 · Ubat (hook)", start=0.0, dur=11.0, exit=10.55,
+         photos=[dict(src=F1, x=590, y=560, w=430, h=560, rot=5, pos="48% 30%", zoom=1.3, t=0.0, seed=3, tapes=[(140, -22, -5)])],
          notes=[dict(x=94, y=440, w=540, slips=[
-             dict(t=0.3, rot=-1.5, seed=22, lines=[dict(cls="quote", text="“Aku sudah cuba [u:segala ubat.]")]),
-             dict(t=3.0, rot=1.2, seed=25, dx=14, lines=[dict(cls="quote", text="Aku cuba menyibukkan diri, tapi sibuk hanya buat aku [u:lupa sekejap.]")]),
+             dict(t=0.0, rot=-1.5, seed=22, lines=[dict(cls="quote", text="“Aku sudah cuba [u:segala ubat.]")]),
+             dict(t=3.6, rot=1.2, seed=25, dx=14, lines=[dict(cls="quote", text="Aku cuba menyibukkan diri, tapi sibuk hanya buat aku [u:lupa sekejap.]")]),
          ])]),
-    dict(id="s4-mimpi", label="Scene 4 · Contoh", start=18.0, dur=9.5, exit=9.05,
+    dict(id="s4-mimpi", label="Scene 2 · Mimpi & menulis", start=11.0, dur=11.5, exit=11.05,
          photos=[dict(src=F2, x=585, y=640, w=440, h=580, rot=-4, pos="70% 40%", zoom=1.45, t=0.1, seed=4, tapes=[(140, -22, 5)])],
          notes=[dict(x=94, y=380, w=540, slips=[
              dict(t=0.3, rot=1.5, seed=23, lines=[dict(cls="quote", text="Aku cuba tidur, tapi [u:mimpi] pula yang mempertemukan kita.")]),
-             dict(t=4.4, rot=-1.2, seed=26, dx=10, lines=[dict(cls="quote", text="Aku cuba menulis, tapi setiap bait berakhir dengan [c:namamu.]")]),
+             dict(t=5.2, rot=-1.2, seed=26, dx=10, lines=[dict(cls="quote", text="Aku cuba menulis, tapi setiap bait berakhir dengan [c:namamu.]")]),
          ])]),
-    dict(id="s5-temu", label="Scene 5 · Takeaway", start=27.5, dur=7.5, exit=7.1,
+    dict(id="s5-temu", label="Scene 3 · Takeaway", start=22.5, dur=11.0, exit=10.6,
          photos=[dict(src=F1, x=640, y=340, w=370, h=460, rot=5, pos="50% 40%", zoom=1.1, t=0.1, seed=5, tapes=[(110, -22, 3)]),
                  dict(src=F2, x=615, y=780, w=400, h=500, rot=-4, pos="62% 50%", zoom=1.15, t=0.25, seed=6, tapes=[(125, -22, -5)])],
          notes=[dict(x=94, y=330, w=540, slips=[
              dict(t=0.3, rot=-1, seed=24, lines=[dict(cls="quote", text="Akhirnya aku sedar, tiada farmasi yang menjual [u:ubat untuk rindu.]")]),
-             dict(t=3.2, rot=1.3, seed=27, dx=12, lines=[dict(cls="quote", text="Satu-satunya preskripsi yang Tuhan tulis untuk rindu ialah")]),
-             dict(t=5.4, rot=-2.5, seed=28, dx=40, cls="finale-slip", lines=[dict(cls="quote finale", dt=0.0, text="[c:bertemu.”]")]),
+             dict(t=4.2, rot=1.3, seed=27, dx=12, lines=[dict(cls="quote", text="Satu-satunya preskripsi yang Tuhan tulis untuk rindu ialah")]),
+             dict(t=7.6, rot=-2.5, seed=28, dx=40, cls="finale-slip", lines=[dict(cls="quote finale", dt=0.0, text="[c:bertemu.”]")]),
          ])]),
-    dict(id="s6-penutup", label="Scene 6 · Penutup", start=35.0, dur=5.0, exit=None,
+    dict(id="s6-penutup", label="Scene 4 · Penutup", start=33.5, dur=6.5, exit=None,
          photos=[dict(src=F2, x=500, y=330, w=450, h=580, rot=5, pos="58% 55%", zoom=1.0, t=0.1, seed=7, tapes=[(150, -22, 6)]),
                  dict(src=F1, x=130, y=300, w=430, h=560, rot=-5, pos="50% 40%", zoom=1.0, t=0.25, seed=8, tapes=[(140, -22, -8)])],
          annos=[dict(x=125, y=920, rot=-3, t=0.75, text="Untuk isteriku.")],
