@@ -1,11 +1,11 @@
 # Edit decision list for "3 Peringkat Musibah". All times in SOURCE seconds.
 # Pauses: quiet spans (< -38 dB on the cleaned voice, >= 0.7 s) are shortened to 2*KEEP seconds.
-# Removed by request (avoid factual dispute about the battle site): "Di tempat peperangan Badar" (4.06-6.66, with the pause after it)
+# Removed by request (avoid factual dispute about the battle site): "Di tempat peperangan Badar" (4.32-6.66, after the "-kat" of Malaikat at 4.12-4.23; with the pause after it)
 # and "Dan di sini berlakunya peperangan Badar" (73.36-76.44).
 START, END, KEEP = 0.38, 98.85, 0.18
 PAUSES = [(7.98, 9.16), (17.76, 19.02), (21.90, 22.78), (27.02, 27.90), (33.24, 34.06),
           (48.96, 49.96), (54.54, 55.26), (66.44, 67.20), (77.98, 79.26), (93.44, 94.16), (95.94, 96.84)]
-REMOVE = [(s + KEEP, e - KEEP) for s, e in PAUSES] + [(4.06, 6.66), (73.36, 76.44)]
+REMOVE = [(s + KEEP, e - KEEP) for s, e in PAUSES] + [(4.32, 6.66), (73.36, 76.44)]
 REMOVE.sort()
 
 def segments():
