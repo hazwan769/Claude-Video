@@ -1,6 +1,6 @@
 {
  "total": 40.0,
- "version": "v4",
+ "version": "v5",
  "scenes": [
   {
    "id": "s3-ubat",
@@ -177,6 +177,11 @@
    "t": 34.25,
    "kind": "mark",
    "what": "s6-penutup-an0"
+  },
+  {
+   "t": 34.9,
+   "kind": "tick",
+   "what": "s6-penutup-cr"
   }
  ]
 }

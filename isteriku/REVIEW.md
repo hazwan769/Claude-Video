@@ -1,4 +1,11 @@
-# REVIEW — v4 (frame checkpoint; hanya scene penutup berubah)
+# REVIEW — v5 (frame checkpoint; hanya scene penutup berubah)
+
+## v5 (permintaan pengguna)
+- Penutup: dua foto + "Untuk isteriku." + "— Hazwan Padzil" (muncul 34.9 s, dengan satu tick kertas).
+- Audio: -16.0 LUFS, puncak -3.8 dBFS. check: 0 error, 0 warning.
+- Watermark TikTok "@mutawwifhazwan" dalam foto kedua masih ada (belum diputuskan pengguna).
+
+# v4
 
 ## v4 (permintaan pengguna)
 - Dibuang juga "@mutawwifhazwan". Penutup kini: dua foto + "Untuk isteriku." sahaja.

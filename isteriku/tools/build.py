@@ -15,7 +15,7 @@ import html
 
 W, H = 1080, 1920
 TOTAL = 40.0
-VERSION = "v4"
+VERSION = "v5"
 
 ACCENT = "#e95632"
 INK = "#22211f"
@@ -108,7 +108,10 @@ SCENES = [
     dict(id="s6-penutup", label="Scene 4 · Penutup", start=33.5, dur=6.5, exit=None,
          photos=[dict(src=F2, x=500, y=330, w=450, h=580, rot=5, pos="58% 55%", zoom=1.0, t=0.1, seed=7, tapes=[(150, -22, 6)]),
                  dict(src=F1, x=130, y=300, w=430, h=560, rot=-5, pos="50% 40%", zoom=1.0, t=0.25, seed=8, tapes=[(140, -22, -8)])],
-         annos=[dict(x=125, y=920, rot=-3, t=0.75, text="Untuk isteriku.")]),
+         annos=[dict(x=125, y=920, rot=-3, t=0.75, text="Untuk isteriku.")],
+         credits=dict(t=1.4, y=1090, lines=[
+             "— Hazwan Padzil",
+         ])),
 ]
 
 # ---------------------------------------------------------------------------
