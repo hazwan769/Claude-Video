@@ -23,8 +23,7 @@ def on(src):
 CAPS = [
  (0.00, ["ASSALAMUALAIKUM", (1.04, "WARAHMATULLAHI"), (1.54, "WABARAKATUH")]),
  (1.86, ["SEKARANG SAYA", (2.66, "BERADA DI"), (3.26, "[JABAL MALAIKAT]")]),
- (4.14, ["DI TEMPAT", (5.16, "PEPERANGAN [BADAR]")]),
- (5.84, ["SAYA NAK KONGSI", (7.40, "HARI NI")]),
+ (6.90, ["SAYA NAK KONGSI", (7.40, "HARI NI")]),
  (8.66, ["TENTANG", (9.46, "[MUSIBAH-MUSIBAH]")]),
  (10.36, ["YANG ALLAH BAGI", (11.16, "KEPADA KITA")]),
  (11.72, ["SEBAGAI", (12.02, "HAMBA-NYA")]),
@@ -78,7 +77,7 @@ PUSH = [(8, 1.00, 1.05, e(63.66)), (9, 1.12, 1.16, None)]  # (H) slow push-in ov
 
 # ---------- graphic beats (edit times) ----------
 T = dict(
- tag_in=e(1.86), tag_out=on(5.84),
+ tag_in=e(1.86), tag_out=on(6.90),
  c_in=on(12.52), c_slots=on(13.24), c_u=on(17.02), c_t=on(21.20), c_b=on(25.02), c_out=e(27.20),
  d_in=e(33.88), d_check=on(34.40),
  u_hi=on(38.20), u_stairs=on(38.80), u1=on(39.72), u2=on(40.58), u3=on(41.54), u4=on(42.06),
