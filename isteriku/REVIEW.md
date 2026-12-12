@@ -1,4 +1,11 @@
-# REVIEW — v2 (frame diluluskan, preview MP4 dirender; menunggu kelulusan MP4)
+# REVIEW — v3 (frame checkpoint; hanya scene penutup berubah)
+
+## v3 (permintaan pengguna)
+- Dibuang baris kredit "Diadaptasi ke Bahasa Melayu daripada tulisan Sastrawan Santai (2026)". Penutup: "Untuk isteriku." + @mutawwifhazwan.
+- Scene lain, masa dan audio tidak berubah (cue sama; -16.0 LUFS, puncak -3.8 dBFS). check: 0 error, 0 warning.
+- Preview MP4 v2 disimpan; MP4 v3 belum dirender (menunggu kelulusan frame v3).
+
+# v2 (frame diluluskan, preview MP4 dirender)
 
 ## Preview MP4 v2
 - `npx hyperframes@0.10.36 render -o renders/isteriku_preview_v2.mp4` (kualiti lalai "looks", render setempat) — 2 min 24 s.

@@ -15,7 +15,7 @@ import html
 
 W, H = 1080, 1920
 TOTAL = 40.0
-VERSION = "v2"
+VERSION = "v3"
 
 ACCENT = "#e95632"
 INK = "#22211f"
@@ -110,7 +110,6 @@ SCENES = [
                  dict(src=F1, x=130, y=300, w=430, h=560, rot=-5, pos="50% 40%", zoom=1.0, t=0.25, seed=8, tapes=[(140, -22, -8)])],
          annos=[dict(x=125, y=920, rot=-3, t=0.75, text="Untuk isteriku.")],
          credits=dict(t=1.4, y=1100, lines=[
-             "Diadaptasi ke Bahasa Melayu daripada tulisan Sastrawan Santai (2026)",
              "@mutawwifhazwan",
          ])),
 ]
@@ -153,7 +152,7 @@ SCENE_CSS = f"""
       .anno-text {{ display: inline-block; }}
       .credits {{ left: 125px; width: 650px; }}
       .cr-row {{ font-family: "Inter Local"; font-weight: 600; font-size: 30px; line-height: 1.3; color: #4a463f; }}
-      .cr-row.cr1 {{ margin-top: 14px; font-weight: 800; font-size: 34px; color: {INK}; }}
+      .cr-row:last-child {{ margin-top: 14px; font-weight: 800; font-size: 34px; color: {INK}; }}
 """
 
 
