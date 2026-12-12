@@ -39,3 +39,5 @@
 - v4: 77% tenaga muzik < 200 Hz (drone D1, pad rendah, lowpass 1.9 kHz), jadi hampir tidak kedengaran di speaker telefon.
 - v5: pad dan piano naik satu oktaf, drone dibuang, high-pass 150 Hz, lowpass 6 kHz, piano lebih jelas, ducking 5 dB, aras -22 LUFS (peak -10.4 dBFS).
   Spektrum muzik: 92% dalam 200-1000 Hz.
+- Render `../preview/3_Peringkat_Musibah_preview_v5.mp4`: -12.0 LUFS, peak -1.2 dBFS. Muzik >200 Hz dalam jeda: v4 -35.3 -> v5 -22.9 dB RMS.
+  Whisper pada 52.5-62 s (bahagian muhasabah) masih membaca ucapan dengan betul di atas muzik.
