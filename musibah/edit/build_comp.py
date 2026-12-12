@@ -334,7 +334,7 @@ page = f'''<!doctype html>
       {(chr(10)+"      ").join(vids)}
       {(chr(10)+"      ").join(caps)}
       {(chr(10)+"      ").join(x.replace('class="clip"', 'class="clip gfx"', 1) if not x.startswith('<div id="tag"') else x for x in g)}
-      <audio id="music" src="assets/music_muhasabah.wav" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="4" data-volume="1"></audio>
+      <audio id="music" src="assets/music_immersed.wav" data-start="0" data-duration="{TOTAL:.2f}" data-track-index="4" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
