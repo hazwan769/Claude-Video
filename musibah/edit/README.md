@@ -52,3 +52,11 @@
   3. `pilihan_muzik_3_rumination.mp4`: "Rumination" (piano + orkestra), dari 40 s (45 s pertama hampir senyap).
 - Kredit (tampal dalam caption/description):
   "<Tajuk>" Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 / http://creativecommons.org/licenses/by/4.0/
+
+## FINAL (muzik "Immersed")
+- `assets/music_immersed.wav` = `music_track.py Immersed.mp3 0 voice_clean.wav ... -22`. Master render HyperFrames (CRF 16, -12.0 LUFS).
+- Fail upload `../3_Peringkat_Musibah_FINAL.mp4` (tidak di-commit):
+  `ffmpeg -i master.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 6M -bufsize 12M -profile:v high -level 4.1 -pix_fmt yuv420p -g 60
+   -af loudnorm=I=-14:TP=-1.5 (dua laluan, linear) -c:a aac -b:a 192k -movflags +faststart`
+- Hasil: 1080x1920, 30 fps, H.264 High ~4.0 Mbps, AAC 192k stereo, 86.63 s, 44 MB, -13.9 LUFS, peak -3.2 dBFS.
+- Kredit muzik wajib: `../CAPTION_KREDIT.txt`.
