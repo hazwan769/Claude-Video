@@ -1,4 +1,14 @@
-# REVIEW — v5 (frame diluluskan; preview MP4 v5 dirender, menunggu kelulusan MP4)
+# REVIEW — v8 (visual v5 diluluskan; preview MP4 v8 dirender, menunggu kelulusan MP4)
+
+## v8 (permintaan pengguna: "masukkan muzik forever love pada video")
+- Visual tidak berubah (v5). Muzik: "Forever Love" — Ahjay Stelino, Mixkit (Mixkit Stock Music Free License; tiada kredit diwajibkan menurut Mixkit).
+- Suntingan (`tools/music_stock.py`): 75 BPM, bar 3.2 s, downbeat diukur dari onset. Asal 0:00.10–0:27.36 (diregang +1.3% tanpa ubah pic) → 0–26.9 s; asal 1:15.35–1:21.77 (bar pengantar + bar paling kuat) → 26.9–33.3 s, kemuncak tepat 30.10 s; asal 1:40.96–tamat (penamat asal + gema) → 33.3–40 s. Crossfade equal-power 0.25 s pada setiap sambungan. Limiter lembut -1 dBFS.
+- Disimpan: v7 seruling `assets/audio/soundtrack_v7_seruling.wav`, v6 piano, v5 ambient.
+- check: 0 error, 0 warning, 1 info.
+- render -o renders/isteriku_preview_v8.mp4, 2 min 20 s. H.264 1080x1920 yuv420p, 30 fps, 1200 frame, 40.000 s; AAC 48 kHz stereo; decode penuh tanpa ralat.
+- Frame v8 vs MP4 v5 (0, 5, 15, 26, 30.5, 35, 39.5 s): beza 0.00/255 (visual identik).
+- Audio dalam MP4: -16.0 LUFS, true peak -1.0 dBFS, 0 sampel clipping; selari dengan soundtrack.wav (offset 0 ms). Onset terkuat pada sambungan: 26.90 s, 30.10 s, 33.34 s.
+- Belum: audio/sambungan didengar oleh manusia (Claude hanya mengukur); final export (menunggu kelulusan berasingan).
 
 ## Calon trek bebas royalti (permintaan pengguna: "cari trek bebas royalti")
 - Pixabay Music: disekat (HTTP 403) dari persekitaran ini; tidak disemak.
