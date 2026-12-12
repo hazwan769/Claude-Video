@@ -15,3 +15,9 @@
 - 1080x1920, 30 fps, H.264 + AAC stereo 48 kHz, 88.43 s. Kekuatan -12.0 LUFS, peak -1.1 dBFS.
 - Semakan Whisper pada audio render (`transcript_edit.json`): semua ayat ada mengikut urutan, ayat "Dan di sini berlakunya peperangan Badar" tiada.
   Baris "Dan kita kena check diri kita" pada 58.56 s ialah halusinasi Whisper; transkripsi semula segmen 56.5-61.3 s memberi "...tiga kategori, dan kita sama-sama muhasabah diri".
+
+## Preview v2
+- Atas permintaan (elak percanggahan fakta tentang lokasi peperangan): "Di tempat peperangan Badar" di pembukaan (asal 4.06-6.66) dibuang bersama kapsyennya.
+  Pembukaan kini: "Sekarang saya berada di Jabal Malaikat" -> "Saya nak kongsi hari ni". Tag lokasi "Jabal Malaikat, Badar" kekal.
+- Edit 86.35 s. Render `../preview/3_Peringkat_Musibah_preview_v2.mp4` (-11.9 LUFS, peak -1.0 dBFS).
+- Whisper pada audio v2 (`transcript_edit_v2.json`): "Badar" hanya tinggal dalam "tentera Badar" (67.1 s dan 76.3 s); tiada lagi "peperangan Badar" atau "di sini berlakunya".
