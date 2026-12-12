@@ -32,3 +32,5 @@
   (Dm9-Bbmaj7-Gm7-Asus4-...-Dm), not piano lembut yang jarang dan menurun, reverb panjang. Piano berehat semasa
   "kita sama-sama muhasabah diri ... peringkat yang mana" (edit 56.2-61.8 s). Ducking 6 dB bila suara aktif (dibina semula dari EDL).
 - Aras: gain tetap ke -28 LUFS (bukan loudnorm dinamik, supaya ducking kekal), peak -14.5 dBFS -> `assets/music_muhasabah.wav` (tidak di-commit).
+- Render `../preview/3_Peringkat_Musibah_preview_v4.mp4`: 86.63 s, keseluruhan -11.9 LUFS, peak -1.1 dBFS.
+  Dalam jeda ucapan (edit 56.98-57.30) muzik +3.6 dB lebih jelas berbanding v3 (-28.0 vs -31.6 dB RMS); ketika bercakap ia diduck 6 dB.
