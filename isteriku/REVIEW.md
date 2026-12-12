@@ -1,5 +1,13 @@
 # REVIEW — v5 (frame diluluskan; preview MP4 v5 dirender, menunggu kelulusan MP4)
 
+## v7 (permintaan pengguna: "tak best, cuba buat seruling romantik")
+- Visual tidak berubah (sama seperti v5 yang diluluskan). Hanya `assets/audio/soundtrack.wav` diganti.
+- `tools/music_seruling.py`: seruling buluh sintetik (bunyi nafas, vibrato lewat, scoop dan grace note) + petikan harp + pad lembut. E minor (rindu) → kord D → G major pada "bertemu" 30.1 s; nafas 29.5–30.1 s; pudar 36.8–40 s. Bunyi kertas kekal pada cue yang sama.
+- Disimpan: v6 piano `assets/audio/soundtrack_v6_piano.wav`, v5 ambient `assets/audio/soundtrack_v5_ambient.wav`.
+- Diukur: -16.0 LUFS, LRA 4.6, true peak -3.8 dBFS, 0 sampel clipping. Pic not seruling E5 = 658.6 Hz (sasaran 659.3). RMS: nafas -25.1 dBFS, kemuncak -16.1 dBFS (paling kuat).
+- check: 0 error, 0 warning, 1 info.
+- Belum: audio didengar oleh manusia; render MP4 v7 (menunggu kelulusan).
+
 ## v6 (permintaan pengguna: muzik romantik piano + strings lembut)
 - Visual tidak berubah (sama seperti v5 yang diluluskan). Hanya `assets/audio/soundtrack.wav` diganti.
 - `tools/music_romantic.py`: Eb major, 64 BPM; piano solo 0.1–7.6 s, strings masuk 7.6 s, penuh 15.1 s, bina 26.4 s, nafas 29.5–30.1 s, kemuncak pada "bertemu" 30.1 s, pudar 36.8–40 s. Bunyi kertas kekal pada cue yang sama.
