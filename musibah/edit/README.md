@@ -26,3 +26,9 @@
 - Potongan pembukaan dianjak ke 4.32 s (asal): v2 memotong pada 4.06 s dan hilang suku kata "-kat" (4.12-4.23), jadi terdengar "Malaik".
   Disahkan: transkripsi output render berbunyi "...berada di Jabal Malaikat" -> "Saya nak kongsi hari ni".
 - Edit 86.61 s. Render `../preview/3_Peringkat_Musibah_preview_v3.mp4` (-11.9 LUFS, peak -1.1 dBFS).
+
+## v4: muzik muhasabah
+- `music_muhasabah.py voice_clean.wav out.wav`: trek asli baharu (tiada sampel). D minor, perlahan: drone rendah, pad gelap
+  (Dm9-Bbmaj7-Gm7-Asus4-...-Dm), not piano lembut yang jarang dan menurun, reverb panjang. Piano berehat semasa
+  "kita sama-sama muhasabah diri ... peringkat yang mana" (edit 56.2-61.8 s). Ducking 6 dB bila suara aktif (dibina semula dari EDL).
+- Aras: gain tetap ke -28 LUFS (bukan loudnorm dinamik, supaya ducking kekal), peak -14.5 dBFS -> `assets/music_muhasabah.wav` (tidak di-commit).
