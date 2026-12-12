@@ -41,3 +41,14 @@
   Spektrum muzik: 92% dalam 200-1000 Hz.
 - Render `../preview/3_Peringkat_Musibah_preview_v5.mp4`: -12.0 LUFS, peak -1.2 dBFS. Muzik >200 Hz dalam jeda: v4 -35.3 -> v5 -22.9 dB RMS.
   Whisper pada 52.5-62 s (bahagian muhasabah) masih membaca ucapan dengan betul di atas muzik.
+
+## Pilihan muzik berlesen (selepas v5: "tak best lagunya")
+- Pixabay menyekat akses automatik; calon dari Incompetech (Kevin MacLeod), lesen CC BY 4.0 (percuma, WAJIB kredit).
+- `music_track.py track.mp3 offset voice_clean.wav out.wav -22 [voice_edit.wav]`: potong ikut EDL, fade in 1.5 s / out 3.5 s,
+  compressor lembut, duck 5 dB di bawah suara, gain tetap ke -22 LUFS.
+- Preview ringkas 720p (audio dicampur di luar HyperFrames, suara selari 0 ms dengan render v5), dalam `../preview/`:
+  1. `pilihan_muzik_1_immersed.mp4`: "Immersed" (piano + strings), dari 0 s.
+  2. `pilihan_muzik_2_promises.mp4`: "Promises to Keep" (piano solo), dari 0 s.
+  3. `pilihan_muzik_3_rumination.mp4`: "Rumination" (piano + orkestra), dari 40 s (45 s pertama hampir senyap).
+- Kredit (tampal dalam caption/description):
+  "<Tajuk>" Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 / http://creativecommons.org/licenses/by/4.0/
