@@ -1,0 +1,244 @@
+{
+ "total": 40.0,
+ "version": "v1",
+ "scenes": [
+  {
+   "id": "s1-hook",
+   "label": "Scene 1 \u00b7 Hook",
+   "start": 0.0,
+   "dur": 4.0
+  },
+  {
+   "id": "s2-sastera",
+   "label": "Scene 2 \u00b7 Persoalan",
+   "start": 4.0,
+   "dur": 4.5
+  },
+  {
+   "id": "s3-ubat",
+   "label": "Scene 3 \u00b7 Penerangan",
+   "start": 8.5,
+   "dur": 9.5
+  },
+  {
+   "id": "s4-mimpi",
+   "label": "Scene 4 \u00b7 Contoh",
+   "start": 18.0,
+   "dur": 9.5
+  },
+  {
+   "id": "s5-temu",
+   "label": "Scene 5 \u00b7 Takeaway",
+   "start": 27.5,
+   "dur": 7.5
+  },
+  {
+   "id": "s6-penutup",
+   "label": "Scene 6 \u00b7 Penutup",
+   "start": 35.0,
+   "dur": 5.0
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.0,
+   "kind": "move",
+   "what": "s1-hook-col0-s0"
+  },
+  {
+   "t": 0.0,
+   "kind": "move",
+   "what": "s1-hook-ph0"
+  },
+  {
+   "t": 0.475,
+   "kind": "mark",
+   "what": "s1-hook-col0-s0-l1-m0"
+  },
+  {
+   "t": 3.55,
+   "kind": "whoosh",
+   "what": "s1-hook exit"
+  },
+  {
+   "t": 4.1,
+   "kind": "move",
+   "what": "s2-sastera-st0"
+  },
+  {
+   "t": 4.5,
+   "kind": "move",
+   "what": "s2-sastera-ph0"
+  },
+  {
+   "t": 4.6,
+   "kind": "mark",
+   "what": "s2-sastera-st0 swipe"
+  },
+  {
+   "t": 8.05,
+   "kind": "whoosh",
+   "what": "s2-sastera exit"
+  },
+  {
+   "t": 8.6,
+   "kind": "move",
+   "what": "s3-ubat-ph0"
+  },
+  {
+   "t": 8.8,
+   "kind": "move",
+   "what": "s3-ubat-col0-s0"
+  },
+  {
+   "t": 9.0,
+   "kind": "tick",
+   "what": "s3-ubat-col0-s0-l0"
+  },
+  {
+   "t": 9.475,
+   "kind": "mark",
+   "what": "s3-ubat-col0-s0-l0-m0"
+  },
+  {
+   "t": 11.5,
+   "kind": "move",
+   "what": "s3-ubat-col0-s1"
+  },
+  {
+   "t": 11.7,
+   "kind": "tick",
+   "what": "s3-ubat-col0-s1-l0"
+  },
+  {
+   "t": 12.445,
+   "kind": "mark",
+   "what": "s3-ubat-col0-s1-l0-m0"
+  },
+  {
+   "t": 17.55,
+   "kind": "whoosh",
+   "what": "s3-ubat exit"
+  },
+  {
+   "t": 18.1,
+   "kind": "move",
+   "what": "s4-mimpi-ph0"
+  },
+  {
+   "t": 18.3,
+   "kind": "move",
+   "what": "s4-mimpi-col0-s0"
+  },
+  {
+   "t": 18.5,
+   "kind": "tick",
+   "what": "s4-mimpi-col0-s0-l0"
+  },
+  {
+   "t": 19.155,
+   "kind": "mark",
+   "what": "s4-mimpi-col0-s0-l0-m0"
+  },
+  {
+   "t": 22.4,
+   "kind": "move",
+   "what": "s4-mimpi-col0-s1"
+  },
+  {
+   "t": 22.6,
+   "kind": "tick",
+   "what": "s4-mimpi-col0-s1-l0"
+  },
+  {
+   "t": 23.255,
+   "kind": "mark",
+   "what": "s4-mimpi-col0-s1-l0-m0"
+  },
+  {
+   "t": 27.05,
+   "kind": "whoosh",
+   "what": "s4-mimpi exit"
+  },
+  {
+   "t": 27.6,
+   "kind": "move",
+   "what": "s5-temu-ph0"
+  },
+  {
+   "t": 27.75,
+   "kind": "move",
+   "what": "s5-temu-ph1"
+  },
+  {
+   "t": 27.8,
+   "kind": "move",
+   "what": "s5-temu-col0-s0"
+  },
+  {
+   "t": 28.0,
+   "kind": "tick",
+   "what": "s5-temu-col0-s0-l0"
+  },
+  {
+   "t": 28.7,
+   "kind": "mark",
+   "what": "s5-temu-col0-s0-l0-m0"
+  },
+  {
+   "t": 30.7,
+   "kind": "move",
+   "what": "s5-temu-col0-s1"
+  },
+  {
+   "t": 30.9,
+   "kind": "tick",
+   "what": "s5-temu-col0-s1-l0"
+  },
+  {
+   "t": 32.9,
+   "kind": "finale",
+   "what": "s5-temu-col0-s2-l0-m0"
+  },
+  {
+   "t": 32.9,
+   "kind": "move",
+   "what": "s5-temu-col0-s2"
+  },
+  {
+   "t": 32.9,
+   "kind": "tick",
+   "what": "s5-temu-col0-s2-l0"
+  },
+  {
+   "t": 33.195,
+   "kind": "mark",
+   "what": "s5-temu-col0-s2-l0-m0"
+  },
+  {
+   "t": 34.6,
+   "kind": "whoosh",
+   "what": "s5-temu exit"
+  },
+  {
+   "t": 35.1,
+   "kind": "move",
+   "what": "s6-penutup-ph0"
+  },
+  {
+   "t": 35.25,
+   "kind": "move",
+   "what": "s6-penutup-ph1"
+  },
+  {
+   "t": 35.75,
+   "kind": "mark",
+   "what": "s6-penutup-an0"
+  },
+  {
+   "t": 36.4,
+   "kind": "tick",
+   "what": "s6-penutup-cr"
+  }
+ ]
+}

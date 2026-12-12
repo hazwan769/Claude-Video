@@ -1,0 +1,7 @@
+# Personal photos and previews stay out of git: this repository is public.
+assets/photos/
+source/
+preview/
+assets/audio/
+.hyperframes/
+node_modules/

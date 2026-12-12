@@ -1,0 +1,59 @@
+<template id="s1-hook-template">
+  <style>
+      @font-face { font-family: "Inter Local"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Local"; font-weight: 800; src: url(assets/fonts/inter-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Local"; font-weight: 900; src: url(assets/fonts/inter-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Lora"; font-style: italic; font-weight: 600; src: url(assets/fonts/lora-latin-600-italic.woff2) format("woff2"); }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url(assets/fonts/caveat-latin-700-normal.woff2) format("woff2"); }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+      .layer { position: absolute; transform-origin: 50% 50%; }
+      .shadow { position: absolute; inset: 8px 6px 0 6px; box-shadow: 0 16px 34px rgba(70,45,20,0.30), 0 2px 5px rgba(70,45,20,0.22); }
+      .print { position: absolute; inset: 0; background: #f7f2e7; padding: 18px; }
+      .frame { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .frame img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      .tape { position: absolute; width: 150px; height: 46px; background: rgba(236,226,196,0.85); }
+      .col { position: absolute; }
+      .slip { position: relative; }
+      .slip + .slip { margin-top: 18px; }
+      .note-paper { position: relative; background: url(assets/paper_note.jpg) center / cover; padding: 36px 42px 40px; }
+      .ln { color: #22211f; }
+      .ln + .ln { margin-top: 26px; }
+      .kicker { font-family: "Inter Local"; font-weight: 800; font-size: 36px; line-height: 1.15; text-transform: uppercase; }
+      .quote { font-family: "Lora", serif; font-style: italic; font-weight: 600; font-size: 48px; line-height: 1.25; }
+      .quote.big { font-size: 76px; line-height: 1.12; }
+      .quote.finale { font-size: 86px; color: #e95632; padding: 6px 0 4px 30px; }
+      .finale-slip { width: 500px; }
+      .w { display: inline-block; }
+      .mk { position: relative; display: inline-block; white-space: nowrap; }
+      .mk-svg path { opacity: 0; fill: none; stroke: #e95632; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+      .strip-paper { background: #22211f; padding: 40px 48px 44px; }
+      .headline { font-family: "Inter Local"; font-weight: 900; font-size: 80px; line-height: 1.06; letter-spacing: -1px; color: #f5efe2; }
+      .hl-swipe { --sw: 0%; display: inline-block; padding: 0 10px; margin-left: -4px;
+                   background: linear-gradient(#e95632, #e95632) left center / var(--sw) 100% no-repeat; }
+      .anno { font-family: "Caveat"; font-weight: 700; font-size: 112px; line-height: 1.1; color: #22211f; white-space: nowrap; }
+      .anno-text { display: inline-block; }
+      .credits { left: 125px; width: 650px; }
+      .cr-row { font-family: "Inter Local"; font-weight: 600; font-size: 30px; line-height: 1.3; color: #4a463f; }
+      .cr-row.cr1 { margin-top: 14px; font-weight: 800; font-size: 34px; color: #22211f; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920" data-duration="4.0">
+    <div id="s1-hook-stage">
+      <div class="layer photo" id="s1-hook-ph0" style="left:560px;top:380px;width:470px;height:640px"><div class="shadow"></div><div class="print" style="clip-path:polygon(0.00% 0.19%,2.50% 1.19%,5.00% 1.07%,7.50% 0.36%,10.00% 0.69%,12.50% 0.63%,15.00% 0.91%,17.50% 1.10%,20.00% 0.13%,22.50% 0.04%,25.00% 1.17%,27.50% 0.61%,30.00% 1.07%,32.50% 0.00%,35.00% 0.62%,37.50% 1.01%,40.00% 0.32%,42.50% 1.32%,45.00% 1.26%,47.50% 0.04%,50.00% 0.04%,52.50% 0.76%,55.00% 1.31%,57.50% 0.53%,60.00% 0.30%,62.50% 0.59%,65.00% 0.04%,67.50% 0.31%,70.00% 0.61%,72.50% 0.69%,75.00% 0.33%,77.50% 0.32%,80.00% 0.31%,82.50% 0.64%,85.00% 0.41%,87.50% 0.03%,90.00% 1.17%,92.50% 0.78%,95.00% 0.90%,97.50% 0.26%,100.00% 1.39%,99.28% 2.50%,99.90% 5.00%,99.72% 7.50%,99.39% 10.00%,99.40% 12.50%,99.21% 15.00%,99.65% 17.50%,99.30% 20.00%,99.44% 22.50%,99.75% 25.00%,99.51% 27.50%,99.26% 30.00%,99.29% 32.50%,99.58% 35.00%,99.51% 37.50%,99.97% 40.00%,99.80% 42.50%,99.33% 45.00%,99.65% 47.50%,99.85% 50.00%,99.54% 52.50%,99.41% 55.00%,99.43% 57.50%,99.69% 60.00%,99.63% 62.50%,99.57% 65.00%,99.35% 67.50%,99.56% 70.00%,99.67% 72.50%,99.59% 75.00%,99.98% 77.50%,99.96% 80.00%,99.41% 82.50%,99.17% 85.00%,99.50% 87.50%,99.67% 90.00%,99.86% 92.50%,99.58% 95.00%,99.18% 97.50%,99.35% 100.00%,97.50% 99.24%,95.00% 98.80%,92.50% 99.67%,90.00% 99.28%,87.50% 98.67%,85.00% 99.19%,82.50% 99.36%,80.00% 99.62%,77.50% 99.23%,75.00% 98.66%,72.50% 99.99%,70.00% 98.90%,67.50% 98.85%,65.00% 98.76%,62.50% 98.96%,60.00% 98.87%,57.50% 99.27%,55.00% 99.21%,52.50% 99.40%,50.00% 99.92%,47.50% 98.78%,45.00% 99.20%,42.50% 99.72%,40.00% 99.29%,37.50% 99.32%,35.00% 99.50%,32.50% 99.52%,30.00% 99.25%,27.50% 99.13%,25.00% 99.14%,22.50% 99.36%,20.00% 99.96%,17.50% 99.68%,15.00% 99.75%,12.50% 99.18%,10.00% 98.79%,7.50% 98.88%,5.00% 98.88%,2.50% 98.86%,0.00% 99.64%,0.71% 97.50%,0.57% 95.00%,0.07% 92.50%,0.01% 90.00%,0.01% 87.50%,0.63% 85.00%,0.21% 82.50%,0.09% 80.00%,0.52% 77.50%,0.29% 75.00%,0.06% 72.50%,0.13% 70.00%,0.44% 67.50%,0.14% 65.00%,0.23% 62.50%,0.60% 60.00%,0.38% 57.50%,0.27% 55.00%,0.40% 52.50%,0.02% 50.00%,0.32% 47.50%,0.35% 45.00%,0.16% 42.50%,0.09% 40.00%,0.76% 37.50%,0.43% 35.00%,0.18% 32.50%,0.51% 30.00%,0.69% 27.50%,0.02% 25.00%,0.02% 22.50%,0.12% 20.00%,0.60% 17.50%,0.13% 15.00%,0.59% 12.50%,0.57% 10.00%,0.46% 7.50%,0.19% 5.00%,0.82% 2.50%)"><div class="frame" data-layout-allow-overflow><img id="s1-hook-ph0-img" src="assets/photos/foto1_selfie.jpg" alt="" style="object-position:50% 40%"></div></div><div class="tape" style="left:150px;top:-22px;rotate:-4deg;clip-path:polygon(0.0% 0.0%,10.0% 0.0%,20.0% 0.0%,30.0% 0.0%,40.0% 0.0%,50.0% 0.0%,60.0% 0.0%,70.0% 0.0%,80.0% 0.0%,90.0% 0.0%,100.0% 0.0%,96.6% 0.0%,97.4% 20.0%,96.5% 40.0%,98.8% 60.0%,95.1% 80.0%,95.1% 100.0%,100.0% 100.0%,90.0% 100.0%,80.0% 100.0%,70.0% 100.0%,60.0% 100.0%,50.0% 100.0%,40.0% 100.0%,30.0% 100.0%,20.0% 100.0%,10.0% 100.0%,0.0% 100.0%,3.9% 100.0%,1.0% 80.0%,3.1% 60.0%,2.0% 40.0%,1.5% 20.0%,5.7% 0.0%)"></div></div>
+      <div class="col" id="s1-hook-col0" style="left:94px;top:720px;width:540px"><div class="layer slip" id="s1-hook-col0-s0" style="margin-left:0px"><div class="shadow"></div><div class="note-paper" style="clip-path:polygon(0.00% 0.20%,2.00% 0.83%,4.00% 0.76%,6.00% 0.57%,8.00% 0.26%,10.00% 0.95%,12.00% 0.97%,14.00% 0.61%,16.00% 0.61%,18.00% 0.28%,20.00% 0.00%,22.00% 0.45%,24.00% 0.70%,26.00% 0.08%,28.00% 0.95%,30.00% 0.28%,32.00% 0.28%,34.00% 0.05%,36.00% 1.20%,38.00% 0.89%,40.00% 1.05%,42.00% 0.74%,44.00% 0.04%,46.00% 0.39%,48.00% 0.60%,50.00% 0.14%,52.00% 1.14%,54.00% 0.44%,56.00% 0.19%,58.00% 0.98%,60.00% 0.15%,62.00% 1.11%,64.00% 0.54%,66.00% 0.66%,68.00% 0.41%,70.00% 0.58%,72.00% 0.22%,74.00% 0.04%,76.00% 1.04%,78.00% 0.28%,80.00% 0.94%,82.00% 0.25%,84.00% 1.16%,86.00% 1.07%,88.00% 0.91%,90.00% 0.92%,92.00% 0.70%,94.00% 0.88%,96.00% 0.15%,98.00% 0.57%,100.00% 0.99%,99.86% 2.00%,99.34% 4.00%,99.36% 6.00%,99.71% 8.00%,99.74% 10.00%,99.68% 12.00%,99.72% 14.00%,99.28% 16.00%,99.72% 18.00%,99.98% 20.00%,99.93% 22.00%,99.48% 24.00%,99.29% 26.00%,99.64% 28.00%,99.65% 30.00%,99.60% 32.00%,99.46% 34.00%,99.84% 36.00%,99.56% 38.00%,99.60% 40.00%,99.55% 42.00%,99.87% 44.00%,99.88% 46.00%,99.75% 48.00%,99.33% 50.00%,99.75% 52.00%,99.57% 54.00%,99.78% 56.00%,99.93% 58.00%,99.95% 60.00%,99.41% 62.00%,99.44% 64.00%,99.73% 66.00%,99.51% 68.00%,99.51% 70.00%,99.35% 72.00%,99.31% 74.00%,99.71% 76.00%,99.29% 78.00%,99.31% 80.00%,99.57% 82.00%,99.36% 84.00%,99.65% 86.00%,99.73% 88.00%,99.82% 90.00%,99.37% 92.00%,99.88% 94.00%,99.95% 96.00%,99.42% 98.00%,99.44% 100.00%,98.00% 99.42%,96.00% 99.00%,94.00% 99.94%,92.00% 99.69%,90.00% 99.65%,88.00% 99.50%,86.00% 99.80%,84.00% 99.92%,82.00% 99.59%,80.00% 98.92%,78.00% 98.82%,76.00% 99.10%,74.00% 99.43%,72.00% 99.70%,70.00% 98.85%,68.00% 99.37%,66.00% 99.13%,64.00% 99.97%,62.00% 99.75%,60.00% 98.99%,58.00% 99.05%,56.00% 98.94%,54.00% 99.28%,52.00% 99.49%,50.00% 99.30%,48.00% 98.98%,46.00% 99.63%,44.00% 99.36%,42.00% 99.67%,40.00% 99.08%,38.00% 99.99%,36.00% 99.18%,34.00% 98.86%,32.00% 99.97%,30.00% 99.29%,28.00% 99.23%,26.00% 98.98%,24.00% 99.30%,22.00% 99.69%,20.00% 99.51%,18.00% 98.85%,16.00% 98.91%,14.00% 99.84%,12.00% 99.89%,10.00% 99.89%,8.00% 99.97%,6.00% 99.46%,4.00% 99.83%,2.00% 98.96%,0.00% 99.21%,0.09% 98.00%,0.39% 96.00%,0.23% 94.00%,0.36% 92.00%,0.16% 90.00%,0.12% 88.00%,0.13% 86.00%,0.27% 84.00%,0.51% 82.00%,0.40% 80.00%,0.03% 78.00%,0.51% 76.00%,0.63% 74.00%,0.56% 72.00%,0.57% 70.00%,0.01% 68.00%,0.33% 66.00%,0.05% 64.00%,0.55% 62.00%,0.13% 60.00%,0.51% 58.00%,0.18% 56.00%,0.50% 54.00%,0.23% 52.00%,0.03% 50.00%,0.28% 48.00%,0.22% 46.00%,0.65% 44.00%,0.21% 42.00%,0.36% 40.00%,0.40% 38.00%,0.68% 36.00%,0.07% 34.00%,0.43% 32.00%,0.37% 30.00%,0.53% 28.00%,0.70% 26.00%,0.22% 24.00%,0.50% 22.00%,0.38% 20.00%,0.40% 18.00%,0.05% 16.00%,0.59% 14.00%,0.70% 12.00%,0.26% 10.00%,0.23% 8.00%,0.72% 6.00%,0.08% 4.00%,0.05% 2.00%)"><p class="ln kicker" id="s1-hook-col0-s0-l0"><span class="w">Dalam</span> <span class="w">Bahasa</span> <span class="w">Melayu,</span> <span class="w">aku</span> <span class="w">kata:</span></p><p class="ln quote big" id="s1-hook-col0-s0-l1"><span class="w">“Aku</span> <span class="mk" id="s1-hook-col0-s0-l1-m0"><span class="w">rindu</span><svg class="mk-svg" style="position:absolute;left:-3%;width:106%;bottom:-12px;height:20px;overflow:visible" viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" stroke-width="5" d="M2 12 C 22 6, 45 16, 62 10 S 88 8, 98 11"/></svg></span><span class="w">,</span> <span class="w">nak</span> <span class="w">jumpa.”</span></p></div><div class="tape" style="left:195px;top:-22px;rotate:4deg;clip-path:polygon(0.0% 0.0%,10.0% 0.0%,20.0% 0.0%,30.0% 0.0%,40.0% 0.0%,50.0% 0.0%,60.0% 0.0%,70.0% 0.0%,80.0% 0.0%,90.0% 0.0%,100.0% 0.0%,99.0% 0.0%,95.9% 20.0%,96.2% 40.0%,97.1% 60.0%,98.7% 80.0%,95.2% 100.0%,100.0% 100.0%,90.0% 100.0%,80.0% 100.0%,70.0% 100.0%,60.0% 100.0%,50.0% 100.0%,40.0% 100.0%,30.0% 100.0%,20.0% 100.0%,10.0% 100.0%,0.0% 100.0%,4.8% 100.0%,3.1% 80.0%,3.0% 60.0%,1.4% 40.0%,0.0% 20.0%,2.2% 0.0%)"></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-hook-ph0", {opacity:1, y:18, rotation:1.3000000000000003}, {opacity:1, y:0, rotation:4, duration:0.35, ease:"power3.out"}, 0.000);
+      tl.fromTo("#s1-hook-ph0 .tape", {opacity:0}, {opacity:1, duration:0.1, stagger:0.08}, 0.300);
+      tl.fromTo("#s1-hook-ph0-img", {scale:1.0, y:6}, {scale:1.040, y:-8, duration:3.550, ease:"none"}, 0.000);
+      tl.fromTo("#s1-hook-col0-s0", {opacity:1, y:18, rotation:-0.5}, {opacity:1, y:0, rotation:-2, duration:0.35, ease:"power3.out"}, 0.000);
+      tl.fromTo("#s1-hook-col0-s0-l1-m0 path", {strokeDashoffset:1, opacity:0}, {strokeDashoffset:0, opacity:1, duration:0.38, ease:"power1.inOut"}, 0.475);
+      tl.fromTo("#s1-hook-col0", {y:0}, {y:-12, duration:3.150, ease:"none"}, 0.4);
+      tl.to("#s1-hook-stage .layer", {x:(i) => (i % 2 ? 1 : -1) * 1250, rotation:(i) => (i % 2 ? 10 : -10), duration:0.34, stagger:0.06, ease:"power3.in"}, 3.550);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1-hook"] = tl;
+    })();
+  </script>
+</template>

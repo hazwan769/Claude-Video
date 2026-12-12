@@ -1,0 +1,27 @@
+# Isteriku — Rindu (HyperFrames, 9:16, 40 s) · v1
+
+Motion ad 100% (text-led, tiada VO). Gaya: Scrapbook Documentary (kertas hangat, cetakan foto bertepi koyak, pita, garis marker).
+
+## Struktur
+- `index.html` — root composition (1080x1920, 40 s): hanya scene host + audio.
+- `compositions/` — 1 fail setiap scene (`s1-hook` … `s6-penutup`) + `paper-bg` (latar kertas sepanjang video).
+- `assets/` — font OFL setempat (Inter, Lora, Caveat), `vendor/gsap.min.js`, tekstur kertas (dijana), `photos/` (foto anda), `audio/soundtrack.wav` (dijana).
+- `tools/build.py` — SUMBER teks, masa & kedudukan. Edit di sini, kemudian `python3 tools/build.py`.
+- `tools/music.py` — soundtrack + SFX prosedural; membaca `cues.json` (cue yang sama dengan visual).
+- `tools/gen_paper.py` — tekstur kertas (seeded). `tools/sheet.py` — label snapshot + contact sheet.
+- `source/rujukan_teks_asal.jpg` — tangkapan skrin teks asal (rujukan sahaja, tidak dipaparkan dalam video).
+
+## Bina semula
+```
+python3 tools/gen_paper.py
+python3 tools/build.py
+python3 tools/music.py
+ffmpeg -y -i assets/audio/soundtrack_raw.wav -af "volume=-0.95dB" -c:a pcm_s16le assets/audio/soundtrack.wav   # -16 LUFS, peak -2 dBFS
+npx --yes hyperframes@0.10.36 check
+npx --yes hyperframes@0.10.36 snapshot --at 0,1.2,4.3,6,10,15,17.75,20.5,25.5,29.5,34,36.2,39.5 --no-end -o preview/v1/raw
+python3 tools/sheet.py preview/v1
+```
+Render MP4 (hanya selepas frame diluluskan): `npx --yes hyperframes@0.10.36 render`.
+
+## Git
+Repo ini public: `assets/photos/`, `source/`, `preview/` dan audio TIDAK di-commit. Simpan salinan sendiri.
