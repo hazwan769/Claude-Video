@@ -1,4 +1,10 @@
-# REVIEW — v5 (frame checkpoint; hanya scene penutup berubah)
+# REVIEW — v5 (frame diluluskan; preview MP4 v5 dirender, menunggu kelulusan MP4)
+
+## Preview MP4 v5
+- render -o renders/isteriku_preview_v5.mp4 (kualiti "looks", setempat), 2 min 25 s. H.264 1080x1920, 30 fps, 1200 frame, 40.000 s; AAC 48 kHz stereo; decode penuh tanpa ralat.
+- 12 frame MP4 vs snapshot diluluskan (v2 untuk 0-33.5 s, v5 untuk penutup): beza 1.28-1.33/255.
+- Audio: -16.0 LUFS, true peak -3.7 dBFS, 0 clipping; 22 cue SFX dalam ±0.14 s; tick nama pada 34.9 s.
+- Gerakan: tiada beku (statik terpanjang 0.03 s). Amaran 404 non-blocking sama seperti v2.
 
 ## v5 (permintaan pengguna)
 - Penutup: dua foto + "Untuk isteriku." + "— Hazwan Padzil" (muncul 34.9 s, dengan satu tick kertas).
