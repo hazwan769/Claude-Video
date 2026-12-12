@@ -21,3 +21,8 @@
   Pembukaan kini: "Sekarang saya berada di Jabal Malaikat" -> "Saya nak kongsi hari ni". Tag lokasi "Jabal Malaikat, Badar" kekal.
 - Edit 86.35 s. Render `../preview/3_Peringkat_Musibah_preview_v2.mp4` (-11.9 LUFS, peak -1.0 dBFS).
 - Whisper pada audio v2 (`transcript_edit_v2.json`): "Badar" hanya tinggal dalam "tentera Badar" (67.1 s dan 76.3 s); tiada lagi "peperangan Badar" atau "di sini berlakunya".
+
+## Preview v3
+- Potongan pembukaan dianjak ke 4.32 s (asal): v2 memotong pada 4.06 s dan hilang suku kata "-kat" (4.12-4.23), jadi terdengar "Malaik".
+  Disahkan: transkripsi output render berbunyi "...berada di Jabal Malaikat" -> "Saya nak kongsi hari ni".
+- Edit 86.61 s. Render `../preview/3_Peringkat_Musibah_preview_v3.mp4` (-11.9 LUFS, peak -1.1 dBFS).
