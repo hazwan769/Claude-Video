@@ -1,5 +1,12 @@
 # REVIEW — v5 (frame diluluskan; preview MP4 v5 dirender, menunggu kelulusan MP4)
 
+## Calon trek bebas royalti (permintaan pengguna: "cari trek bebas royalti")
+- Pixabay Music: disekat (HTTP 403) dari persekitaran ini; tidak disemak.
+- Mixkit, kategori Flute, lesen "Mixkit Stock Music Free License" (https://mixkit.co/license/#musicFree, dinyatakan dalam metadata setiap trek). Salinan asal disimpan dalam `assets/audio/stock/` (git-ignored):
+  - 38 Forever Love — Ahjay Stelino; 37 Love is Eternal — Ahjay Stelino; 43 True Love — Ahjay Stelino; 660 Wedding 02 — Francisco Alvear; 1106 Love Will Find A Way — Michael Ramir C.; 21 Indian Meditations — Ahjay Stelino; 19 Special Days — Ahjay Stelino.
+- Preview disamakan ke -16 LUFS (`preview/v8_calon/`). Trek TIDAK didengar oleh Claude; tag "flute" dari laman Mixkit, bukan disahkan dengan telinga.
+- Belum: pengguna memilih trek; trek disunting ke 40 s; render MP4.
+
 ## v7 (permintaan pengguna: "tak best, cuba buat seruling romantik")
 - Visual tidak berubah (sama seperti v5 yang diluluskan). Hanya `assets/audio/soundtrack.wav` diganti.
 - `tools/music_seruling.py`: seruling buluh sintetik (bunyi nafas, vibrato lewat, scoop dan grace note) + petikan harp + pad lembut. E minor (rindu) → kord D → G major pada "bertemu" 30.1 s; nafas 29.5–30.1 s; pudar 36.8–40 s. Bunyi kertas kekal pada cue yang sama.
