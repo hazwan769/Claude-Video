@@ -9,3 +9,9 @@
 - `edl.py`: potongan (masa sumber). Jeda >= 0.7 s dipendekkan ke 0.36 s; ayat "Dan di sini berlakunya peperangan Badar" (73.36-76.44) dibuang atas permintaan. Edit 88.43 s.
 - `build_comp.py index.html`: kapsyen, zoom bergilir 1.00/1.10 (tutup jump cut), punch-in perlahan (H), tag lokasi, grafik C-L.
 - `sheet.py`: contact sheet dari `hyperframes snapshot --keep`. Hasil: `../preview/contact_sheet_v1.jpg`.
+
+## Preview v1 (render)
+- `npx hyperframes@0.10.15 render -o ../preview/3_Peringkat_Musibah_preview_v1.mp4 --fps 30 --sdr` (6 min). Fail MP4 tidak di-commit (.gitignore).
+- 1080x1920, 30 fps, H.264 + AAC stereo 48 kHz, 88.43 s. Kekuatan -12.0 LUFS, peak -1.1 dBFS.
+- Semakan Whisper pada audio render (`transcript_edit.json`): semua ayat ada mengikut urutan, ayat "Dan di sini berlakunya peperangan Badar" tiada.
+  Baris "Dan kita kena check diri kita" pada 58.56 s ialah halusinasi Whisper; transkripsi semula segmen 56.5-61.3 s memberi "...tiga kategori, dan kita sama-sama muhasabah diri".
