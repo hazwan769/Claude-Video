@@ -1,4 +1,11 @@
-# REVIEW — v3 (frame checkpoint; hanya scene penutup berubah)
+# REVIEW — v4 (frame checkpoint; hanya scene penutup berubah)
+
+## v4 (permintaan pengguna)
+- Dibuang juga "@mutawwifhazwan". Penutup kini: dua foto + "Untuk isteriku." sahaja.
+- Satu SFX tick (kemunculan kredit, 34.9 s) hilang bersama teksnya; lain-lain audio sama: -16.0 LUFS, puncak -3.8 dBFS. check: 0 error, 0 warning.
+- Nota: watermark TikTok "@mutawwifhazwan" asal dalam foto kedua masih kelihatan kecil di sudut foto (scene 2-4).
+
+# v3
 
 ## v3 (permintaan pengguna)
 - Dibuang baris kredit "Diadaptasi ke Bahasa Melayu daripada tulisan Sastrawan Santai (2026)". Penutup: "Untuk isteriku." + @mutawwifhazwan.
