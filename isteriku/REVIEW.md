@@ -1,4 +1,13 @@
-# REVIEW — v2 (frame checkpoint, belum render MP4)
+# REVIEW — v2 (frame diluluskan, preview MP4 dirender; menunggu kelulusan MP4)
+
+## Preview MP4 v2
+- `npx hyperframes@0.10.36 render -o renders/isteriku_preview_v2.mp4` (kualiti lalai "looks", render setempat) — 2 min 24 s.
+- ffprobe: H.264 1080x1920 yuv420p, 30 fps, 1200 frame, 40.000 s; AAC 48 kHz stereo. Decode penuh tanpa ralat.
+- 11 frame MP4 vs snapshot v2 yang diluluskan: beza purata 1.28–1.33/255 (mampatan sahaja).
+- Audio dalam MP4: -16.0 LUFS, true peak -3.7 dBFS, 0 clipping; SFX jatuh pada cue visual dalam ±0.12 s (hyperframes audio, onset).
+- Gerakan: tiada tempoh beku (jangka statik terpanjang 0.03 s); lompatan terbesar = kertas ditarik keluar pada 22.3 s (disengajakan).
+- Amaran render "404 Not Found" (non-blocking): semua aset yang dirujuk wujud dan frame sepadan; sumber 404 tidak dikenal pasti (kemungkinan favicon).
+- Belum: audio didengar oleh manusia; kelancaran gerakan dinilai dengan mata.
 
 ## v2 (permintaan pengguna)
 - Dibuang: "Dalam Bahasa Melayu, aku kata: “Aku rindu, nak jumpa.”" dan "Dalam Sastera Melayu, aku kata:" (Scene hook + persoalan v1).
